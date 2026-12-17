@@ -44,7 +44,7 @@ internal static class RadioHooks
         hooks.Patch(t, tools, nameof(MusicPlaybackTools.StopPlayback), new[] { typeof(Furniture) }, prefix: nameof(BeforePlayerStops), consequence: "the radio may keep playing after a power cut or the record player's stop button");
 
         hooks.Patch(t, power, nameof(PowerManager.RemapInstanceIds), new[] { typeof(MapSearcher) }, prefix: nameof(BeforeIdsChange), consequence: "the radio stops when you come home from a trip");
-        hooks.Patch(t, power, nameof(PowerManager.RestoreGeneratorShowStates), Type.EmptyTypes, postfix: nameof(AfterPlayersReset), consequence: "the radio may play with the record player off after a load or a trip");
+        hooks.Patch(t, power, nameof(PowerManager.RestoreGeneratorShowStates), Type.EmptyTypes, postfix: nameof(AfterPlayersReset), consequence: "the radio may play with the record player off after a load or a trip, and the game may play a record on it");
 
         hooks.Patch(t, screen, nameof(Reducer_Web_MusicPanel.RA_Open), new[] { typeof(Ac_MusicPanel_Open), typeof(State_Web_MusicPanel) }, postfix: nameof(AfterScreenOpens), consequence: ScreenConsequence);
         hooks.Patch(t, screen, nameof(Reducer_Web_MusicPanel.RA_Close), new[] { typeof(Ac_MusicPanel_Close), typeof(State_Web_MusicPanel) }, postfix: nameof(AfterScreenCloses), consequence: ScreenConsequence);

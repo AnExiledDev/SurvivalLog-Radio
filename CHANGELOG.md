@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- After a load or a trip home, the game no longer plays a record on the record player the radio was using. Stopping the radio brings back the home music.
+- Made for Survival Log 1.2.24330.
+
 ## 0.1.1
 
 - Loading a save plays the station or song you last left playing in it, on the same record player. Turn off `ResumeOnLoad` to keep the radio off after a load.

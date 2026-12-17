@@ -37,22 +37,23 @@ public sealed class ResumeTests
         _session.Update(_clock);
     }
 
-    /// <summary>What the game does on a load at home: new ids for every agent, then every record player off.</summary>
+    /// <summary>
+    /// What the game does on a load at home: new ids for every agent, then every record player off. Then it plays a
+    /// record again on the record player the save had on, or the home music.
+    /// </summary>
     private void LoadAtHome(string save, Func<long, long?> newIdOf)
     {
-        _game.SaveKey = save;
-        _game.TurnAllOff();
+        _game.TurnAllOff(isAtHome: true, newIdOf, save);
         _session.OnIdsChanged(newIdOf);
         _session.OnPlayersReset(isAtHome: true);
-        _game.AskForMusic(FakeGame.HomeMusic);
+        _game.FinishLoad();
         Tick();
     }
 
     /// <summary>A save made on a trip loads on the trip. The game gives no new ids for the home there.</summary>
     private void LoadOnTrip(string save)
     {
-        _game.SaveKey = save;
-        _game.TurnAllOff();
+        _game.TurnAllOff(isAtHome: false, save: save);
         _session.OnPlayersReset(isAtHome: false);
         Tick();
     }
@@ -149,7 +150,21 @@ public sealed class ResumeTests
     }
 
     [Fact]
-    public void WithResumeOnLoadOffTheRadioIsOffAfterTheLoad()
+    public void StoppingAStationPickedUpOnLoadBringsBackTheHomeMusicAndNoRecord()
+    {
+        LoadAtHome(Save, Same);
+        PlayJazz(player: 1);
+        QuitToMenu();
+        LoadAtHome(Save, Same);
+
+        _session.Handle(new PageCommand.Stop());
+
+        Assert.Equal(FakeGame.HomeMusic, _game.Music);
+        Assert.Null(_game.PlayerOn);
+    }
+
+    [Fact]
+    public void WithResumeOnLoadOffTheRadioAndItsRecordPlayerAreOffAfterTheLoad()
     {
         _settings = _settings with { ResumeOnLoad = false };
         _session = NewSession();
@@ -161,6 +176,28 @@ public sealed class ResumeTests
 
         Assert.False(_session.IsOn);
         Assert.Null(_game.PlayerOn);
+        Assert.Equal(FakeGame.HomeMusic, _game.Music);
+    }
+
+    [Fact]
+    public void ARecordPutOnAfterTheLoadStillPlaysAgainAfterATrip()
+    {
+        _settings = _settings with { ResumeOnLoad = false };
+        _session = NewSession();
+        LoadAtHome(Save, Same);
+        PlayJazz(player: 1);
+        QuitToMenu();
+        LoadAtHome(Save, Same);
+
+        // What PlayTrack does: the radio hears first, then the game switches the record player on and plays the record.
+        _session.OnRecordStarting();
+        _game.SwitchOn(1);
+        _game.AskForMusic(FakeGame.SavedRecord);
+        LoadOnTrip(Save);
+        LoadAtHome(Save, Same);
+
+        Assert.Equal(1, _game.PlayerOn);
+        Assert.Equal(FakeGame.SavedRecord, _game.Music);
     }
 
     [Fact]
@@ -220,6 +257,7 @@ public sealed class ResumeTests
 
         Assert.False(_session.IsOn);
         Assert.Null(_game.PlayerOn);
+        Assert.Equal(FakeGame.HomeMusic, _game.Music);
     }
 
     [Fact]

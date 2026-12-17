@@ -77,6 +77,12 @@ public sealed class RadioSession
     /// <summary>A song to pick up once the music folder is scanned, with the record player's id in this load.</summary>
     private ResumePoint? _waitingSong;
 
+    /// <summary>
+    /// A record player the radio left switched on in the saved home and isn't playing on now: the one it last played
+    /// on in this save, or the one it stopped on during a trip. Forgotten after the next load at home.
+    /// </summary>
+    private long _leftPlayerId = NoPlayer;
+
     private bool _isScreenOpen;
     private long _screenPlayerId = NoPlayer;
     private bool _hasList;
@@ -278,6 +284,8 @@ public sealed class RadioSession
 
         if (_playerId != NoPlayer && newIdOf(_playerId) is { } playerId) _playerId = playerId;
 
+        if (_leftPlayerId != NoPlayer) _leftPlayerId = newIdOf(_leftPlayerId) ?? NoPlayer;
+
         if (_screenPlayerId != NoPlayer && newIdOf(_screenPlayerId) is { } screenPlayerId) _screenPlayerId = screenPlayerId;
     }
 
@@ -292,31 +300,14 @@ public sealed class RadioSession
         if (PickUpSave(loadIds))
         {
             Send();
-            return;
+        }
+        else if (_source != null)
+        {
+            FollowTheMove();
+            Send();
         }
 
-        if (_source == null) return;
-
-        if (!isAtHome)
-        {
-            if (!_settings.PlayWhileExploring && !_isSuspended) Suspend();
-        }
-        else if (_isSuspended)
-        {
-            Resume();
-        }
-        else if (_game.IsPowerOff())
-        {
-            StopRadio(switchOff: false, restoreMusic: true);
-            _status = StatusLine.None;
-            Toast(Texts.PowerCut, isProblem: true);
-        }
-        else
-        {
-            SwitchOn();
-        }
-
-        Send();
+        if (isAtHome) KeepRecordsOff();
     }
 
     /// <summary>Back at the main menu. The home music stays off there; anything else the game asked for plays.</summary>
@@ -329,6 +320,7 @@ public sealed class RadioSession
 
         if (_source != null) StopRadio(switchOff: false, restoreMusic: _hold.Held is not HeldMusic.Home);
 
+        _leftPlayerId = NoPlayer;
         _status = StatusLine.None;
         _isAtHome = true;
         OnScreenClosed();
@@ -683,6 +675,9 @@ public sealed class RadioSession
 
         if (switchOff && _isSwitchedOn) _game.SwitchOff(_playerId);
 
+        // On a trip the home's record player can't be reached, so it stays on in the home the game saved.
+        if (!_isAtHome && _playerId != NoPlayer) _leftPlayerId = _playerId;
+
         _source = null;
         _playerId = NoPlayer;
         _isSwitchedOn = false;
@@ -728,6 +723,42 @@ public sealed class RadioSession
         Start(source is Source.OfFolder folder ? folder with { First = Math.Max(_song, 0) } : source, _playerId);
     }
 
+    /// <summary>The radio plays on after a trip starts or ends, pauses for the trip, or stops when home has no power.</summary>
+    private void FollowTheMove()
+    {
+        if (!_isAtHome)
+        {
+            if (!_settings.PlayWhileExploring && !_isSuspended) Suspend();
+        }
+        else if (_isSuspended)
+        {
+            Resume();
+        }
+        else if (_game.IsPowerOff())
+        {
+            StopRadio(switchOff: false, restoreMusic: true);
+            _status = StatusLine.None;
+            Toast(Texts.PowerCut, isProblem: true);
+        }
+        else
+        {
+            SwitchOn();
+        }
+    }
+
+    /// <summary>
+    /// Back home, the game plays a record again on the record player the home was saved with switched on. When the
+    /// radio had it on, the player never put a record on, so it stays off.
+    /// </summary>
+    private void KeepRecordsOff()
+    {
+        if (_source != null) _game.KeepRecordOff(_playerId);
+
+        if (_leftPlayerId != NoPlayer) _game.KeepRecordOff(_leftPlayerId);
+
+        _leftPlayerId = NoPlayer;
+    }
+
     /// <summary>
     /// The first load of a save picks up the station or song that played when the player last left it. At home the
     /// record player has a new id from this load. On a trip it keeps the id it had, and the way home gives it a new one.
@@ -742,9 +773,14 @@ public sealed class RadioSession
         _saveKey = key;
         var point = _resumes.Get(key);
 
-        if (point == null || _source != null || !_settings.ResumeOnLoad) return false;
+        if (point == null || _source != null) return false;
 
-        if ((_isAtHome ? loadIds?.Invoke(point.PlayerId) : point.PlayerId) is not { } playerId)
+        var loadPlayerId = _isAtHome ? loadIds?.Invoke(point.PlayerId) : point.PlayerId;
+        _leftPlayerId = loadPlayerId ?? NoPlayer;
+
+        if (!_settings.ResumeOnLoad) return false;
+
+        if (loadPlayerId is not { } playerId)
         {
             _detail("The record player the radio last played on in this save is gone, so the radio stays off.");
             return false;

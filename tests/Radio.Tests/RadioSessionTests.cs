@@ -98,16 +98,20 @@ public sealed class RadioSessionTests
 
     private void StartTrip()
     {
-        _game.TurnAllOff();
+        _game.TurnAllOff(isAtHome: false);
         Session.OnPlayersReset(isAtHome: false);
         _game.AskForMusic(Trip);
     }
 
-    private void EndTrip()
+    /// <param name="newIdOf">The new ids the way home gives; the game hands them over just before it resets the record players.</param>
+    private void EndTrip(Func<long, long?>? newIdOf = null)
     {
-        _game.TurnAllOff();
+        _game.TurnAllOff(isAtHome: true, newIdOf);
+
+        if (newIdOf != null) Session.OnIdsChanged(newIdOf);
+
         Session.OnPlayersReset(isAtHome: true);
-        _game.AskForMusic(FakeGame.HomeMusic);
+        _game.FinishLoad();
     }
 
     [Fact]
@@ -408,13 +412,52 @@ public sealed class RadioSessionTests
         _game.Players.Remove(1);
         _game.Players.Add(7);
 
-        // The game hands over its map from old ids to new ones just before it resets the record players.
-        Session.OnIdsChanged(id => id == 1 ? 7 : null);
-        EndTrip();
+        EndTrip(id => id == 1 ? 7 : null);
 
         Assert.Same(playback.Ring, _audio.Ring);
         Assert.Equal(7, _game.PlayerOn);
         Assert.Empty(_page.Toasts);
+    }
+
+    [Fact]
+    public void StoppingTheRadioAfterATripBringsBackTheHomeMusicAndNoRecord()
+    {
+        PlayJazz();
+        StartTrip();
+        EndTrip();
+
+        Session.Handle(new PageCommand.Stop());
+
+        Assert.Equal(FakeGame.HomeMusic, _game.Music);
+        Assert.Null(_game.PlayerOn);
+    }
+
+    [Fact]
+    public void ARadioStoppedOnATripLeavesItsRecordPlayerOffAtHome()
+    {
+        PlayJazz();
+        StartTrip();
+        Session.Handle(new PageCommand.Stop());
+
+        EndTrip();
+
+        Assert.Null(_game.PlayerOn);
+        Assert.Equal(FakeGame.HomeMusic, _game.Music);
+    }
+
+    [Fact]
+    public void ARecordThatTookOverFromTheRadioPlaysAgainAfterATrip()
+    {
+        PlayJazz();
+        Session.OnRecordStarting();
+        _game.SwitchOn(1);
+        _game.AskForMusic(FakeGame.SavedRecord);
+
+        StartTrip();
+        EndTrip();
+
+        Assert.Equal(1, _game.PlayerOn);
+        Assert.Equal(FakeGame.SavedRecord, _game.Music);
     }
 
     [Fact]

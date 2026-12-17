@@ -133,6 +133,21 @@ internal sealed class GameRadio : IRadioGame
         }
     }
 
+    public void KeepRecordOff(long playerId)
+    {
+        try
+        {
+            // RestoreGeneratorShowStates marks the record player and TryResumeAfterLoad plays it later in the same
+            // load. TryResumeAfterLoad has a jump in its first bytes, so it can't be hooked. Taking the mark here the
+            // way it does leaves it nothing to play, and the game plays the home music instead.
+            if (Power() is { } power && power._pendingMusicResumeInstanceId == playerId) power.ConsumePendingMusicResume();
+        }
+        catch (Exception ex)
+        {
+            Report("keeping the record player off after the load", ex);
+        }
+    }
+
     private static BattleLogicWorld? World() => GameSingleton.Existing<BattleLogicWorld>();
 
     private static PowerManager? Power() => World()?._PowerManager;

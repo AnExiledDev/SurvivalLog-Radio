@@ -16,7 +16,7 @@ Open a record player the way you normally do. The music screen now has two tabs 
 - **Like a record**: the radio plays on the record player you picked it on, and that record player is switched on and uses power the way it does for a record. If the power goes out, the radio stops. Playing a record stops the radio, and so does stopping the record player.
 - **Morale**: a song from your music folder gives morale when it plays to the end, the same as a record. A station never ends, so it gives that morale after you listen for a while. You set how long with `StreamMoraleMinutes`, 3 minutes by default. The game gives music morale only once a day, and the radio counts toward that same once a day.
 - **Keeps playing when you go out**: by default the radio keeps playing while you explore. Turn off `PlayWhileExploring` and it pauses while you're away and comes back on when you get home.
-- **Picks up where you left off**: load a save and the station or song you last left playing in it plays again on the same record player, even after you restart the game. Turn off `ResumeOnLoad` and the radio is off after every load, the way records are.
+- **Picks up where you left off**: load a save and the station or song you last left playing in it plays again on the same record player, even after you restart the game. Turn off `ResumeOnLoad` and the radio stays off after a load, and so does its record player.
 - **Lost signal**: if a station drops, the radio tries again by itself and says so on the status line. A station on a slow connection that keeps running out waits a little longer each time, so it stops less often.
 - **UI size**: Exiled's Toolkit's UI size setting draws the Radio tab bigger or smaller. Radio also has its own `UiScale` setting under Interface. At 0, the default, it follows the Toolkit's.
 
@@ -39,7 +39,7 @@ Radio does not edit game files and puts nothing in your save. You can remove it 
 
 ## Requirements
 
-- Survival Log 1.1.21671. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24330. It is built for this version, so a game update can break it until the mod is updated.
 - Windows 10 or 11.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.
@@ -68,7 +68,7 @@ See [CONFIG.md](CONFIG.md) for every setting.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.1.1 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
+Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.1.2 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
 
 When a station stops for good, the log has a line with its name, `stopped:` and the reason. `Couldn't load the station list` means Radio Browser couldn't be reached. `The radio can't play into the game's music` means the sound couldn't be set up, and the radio stays off.
 

@@ -32,6 +32,12 @@ public interface IRadioGame
 
     /// <summary>The morale a finished record gives. The game allows it once a day, shared with records.</summary>
     void GrantMorale();
+
+    /// <summary>
+    /// After a load or a trip home, the game plays a record again on the record player that was on when it saved.
+    /// This stops that when it is this record player. Call it while the record players reset, before the load ends.
+    /// </summary>
+    void KeepRecordOff(long playerId);
 }
 
 /// <summary>The Radio tab in the game's web UI, and the toasts. Main thread only.</summary>

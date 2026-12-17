@@ -11,8 +11,14 @@ namespace Radio.Tests;
 internal sealed class FakeGame : IRadioGame
 {
     public const string HomeMusic = "event:/Music/Home";
+    public const string SavedRecord = "event:/Music/SavedRecord";
 
     private readonly MusicHold _hold;
+
+    /// <summary>For each save, the record player that was on when the player last left home there.</summary>
+    private readonly Dictionary<string, long?> _savedOn = new();
+
+    private bool _isHome = true;
 
     public FakeGame(MusicHold hold) => _hold = hold;
 
@@ -31,6 +37,9 @@ internal sealed class FakeGame : IRadioGame
     public string Music { get; private set; } = HomeMusic;
 
     public int Morale { get; private set; }
+
+    /// <summary>The record player the game will play a record on again once this load is done, or null.</summary>
+    public long? RecordToResume { get; private set; }
 
     public bool IsPowerOff() => !HasPower;
 
@@ -63,14 +72,48 @@ internal sealed class FakeGame : IRadioGame
 
     public void GrantMorale() => Morale++;
 
+    public void KeepRecordOff(long playerId)
+    {
+        if (RecordToResume == playerId) RecordToResume = null;
+    }
+
     /// <summary>The game asks for music, as on a load, a trip or a record. The hook skips it while the radio holds the music.</summary>
     public void AskForMusic(string path)
     {
         if (!_hold.OnPlay(path)) Music = path;
     }
 
-    /// <summary>A save loads or a trip starts or ends: the game turns every record player off.</summary>
-    public void TurnAllOff() => PlayerOn = null;
+    /// <summary>
+    /// A save loads or a trip starts or ends. Leaving home saves which record player is on. Then the game turns every
+    /// record player off, and back home it marks the one the save had on, to play its record again once the load is done.
+    /// </summary>
+    /// <param name="newIdOf">The new ids the load gives, on the way home.</param>
+    /// <param name="save">The save being loaded, when it is another load and not a trip.</param>
+    public void TurnAllOff(bool isAtHome = true, Func<long, long?>? newIdOf = null, string? save = null)
+    {
+        if (_isHome && SaveKey != null) _savedOn[SaveKey] = PlayerOn;
+
+        if (save != null) SaveKey = save;
+
+        _isHome = isAtHome;
+        PlayerOn = null;
+        RecordToResume = isAtHome && SaveKey != null && _savedOn.GetValueOrDefault(SaveKey) is { } on ? (newIdOf == null ? on : newIdOf(on)) : null;
+    }
+
+    /// <summary>The end of a load at home. The game plays the marked record player's record again, or the home music when there is none.</summary>
+    public void FinishLoad()
+    {
+        var resumeOn = RecordToResume;
+        RecordToResume = null;
+
+        if (resumeOn is { } id && HasPower && SwitchOn(id))
+        {
+            AskForMusic(SavedRecord);
+            return;
+        }
+
+        AskForMusic(HomeMusic);
+    }
 }
 
 /// <summary>The Radio tab as page.js would draw it. It knows only the words page.js knows, so a key it lacks fails the test.</summary>
