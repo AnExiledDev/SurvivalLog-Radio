@@ -91,4 +91,7 @@ public static class Texts
         ("ended", Ended),
         ("away", Away),
     };
+
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slradioWords", Page);
 }

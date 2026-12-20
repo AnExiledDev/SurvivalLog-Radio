@@ -27,7 +27,7 @@ internal sealed class RadioPage : IRadioPage
         // The page's words go with the first call after a load and again when the game's language changes.
         _page = new WebPage(typeof(RadioPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = Texts.Words.Script,
         };
     }
 

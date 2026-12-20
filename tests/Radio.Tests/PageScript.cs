@@ -21,7 +21,7 @@ internal sealed class PageScript
     public PageScript(bool isToolkitFirst = true, bool isChinese = false)
     {
         _engine.Execute(Resource("Radio.Tests.FakePage.js"));
-        _engine.Execute(PageWords.Script(isChinese));
+        _engine.Execute(Texts.Words.Script(isChinese));
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 
@@ -72,7 +72,7 @@ internal sealed class PageScript
     public void Pasted(string text) => Call($"pasted({JsText.Literal(text)})");
 
     /// <summary>The plugin swaps the words, as after the player changes the game's language.</summary>
-    public void Words(bool isChinese) => Run(PageWords.Script(isChinese));
+    public void Words(bool isChinese) => Run(Texts.Words.Script(isChinese));
 
     private void Call(string expression) => Run("window.__slradio." + expression);
 

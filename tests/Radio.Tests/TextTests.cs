@@ -63,12 +63,12 @@ public class TextTests
     {
         var engine = new Engine();
         engine.Execute("var window = {};");
-        engine.Execute(PageWords.Script(isChinese: true));
+        engine.Execute(Texts.Words.Script(isChinese: true));
 
         Assert.Equal("正在播放", engine.Evaluate("window.__slradioWords.playing").AsString());
         Assert.Equal(Texts.Page.Count, (int)engine.Evaluate("Object.keys(window.__slradioWords).length").AsNumber());
 
-        engine.Execute(PageWords.Script(isChinese: false));
+        engine.Execute(Texts.Words.Script(isChinese: false));
 
         Assert.Equal("Lost the signal. Trying again in {0} seconds.", engine.Evaluate("window.__slradioWords.retrying").AsString());
     }

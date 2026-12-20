@@ -39,10 +39,10 @@ Radio does not edit game files and puts nothing in your save. You can remove it 
 
 ## Requirements
 
-- Survival Log 1.2.24330. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24510. It is built for this version, so a game update can break it until the mod is updated.
 - Windows 10 or 11.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.34.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
 ## Install
