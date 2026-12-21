@@ -24,7 +24,6 @@ public static class Texts
     public static readonly Phrase Connecting = new("Connecting...", "正在连接...");
     public static readonly Phrase Playing = new("Playing", "正在播放");
     public static readonly Phrase Buffering = new("Waiting for the signal...", "等待信号...");
-    public static readonly Phrase Retrying = new("Lost the signal. Trying again in {0} seconds.", "信号中断，{0} 秒后重试。");
     public static readonly Phrase CannotConnect = new("Can't connect to this station.", "无法连接这个电台。");
     public static readonly Phrase NotAStream = new("This link isn't a radio stream.", "这个链接不是电台。");
     public static readonly Phrase Unsupported = new("This station sends {0}, which the radio can't play.", "这个电台的格式是 {0}，收音机无法播放。");
@@ -76,13 +75,11 @@ public static class Texts
         ("noFavorites", new("Press the star next to a station to keep it here.", "点击电台旁的星标，就能在这里找到它。")),
         ("scanning", new("Looking for songs...", "正在查找歌曲...")),
         ("noSongsIn", new("No songs in {0}. Put MP3, M4A, AAC, WMA, WAV or FLAC files there, then press Scan again.", "{0} 里没有歌曲。放入 MP3、M4A、AAC、WMA、WAV 或 FLAC 文件后点击「重新查找」。")),
-        ("songsIn", new("{0} songs in {1}", "{1} 里有 {0} 首歌")),
         ("openFolder", new("Open folder", "打开文件夹")),
         ("scanAgain", new("Scan again", "重新查找")),
         ("connecting", Connecting),
         ("playing", Playing),
         ("buffering", Buffering),
-        ("retrying", Retrying),
         ("cannotConnect", CannotConnect),
         ("notAStream", NotAStream),
         ("unsupported", Unsupported),
@@ -90,8 +87,16 @@ public static class Texts
         ("noSongs", NoSongs),
         ("ended", Ended),
         ("away", Away),
+        ("listComma", JoinTexts.ListComma),
+    };
+
+    /// <summary>The counts page.js reads by name. The count is {0}.</summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
+    {
+        ("retrying", new(new("Lost the signal. Trying again in {0} second.", "信号中断，{0} 秒后重试。"), new("Lost the signal. Trying again in {0} seconds.", "信号中断，{0} 秒后重试。"))),
+        ("songsIn", new(new("{0} song in {1}", "{1} 里有 {0} 首歌"), new("{0} songs in {1}", "{1} 里有 {0} 首歌"))),
     };
 
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
-    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slradioWords", Page);
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slradioWords", Page, PageCounts);
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- The music tab now says "1 song" in place of "1 songs", and a lost signal says "Trying again in 1 second".
+- In Chinese, the line under each station's name now uses the Chinese list comma.
+
 ## 0.1.3
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

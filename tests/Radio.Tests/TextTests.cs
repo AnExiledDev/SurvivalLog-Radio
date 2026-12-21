@@ -13,7 +13,8 @@ public class TextTests
         typeof(Texts).GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(f => f.FieldType == typeof(Phrase))
             .Select(f => (f.Name, (Phrase)f.GetValue(null)!))
-            .Concat(Texts.Page.Select(w => ("Page." + w.Key, w.Phrase)));
+            .Concat(Texts.Page.Select(w => ("Page." + w.Key, w.Phrase)))
+            .Concat(Texts.PageCounts.SelectMany(c => new[] { ("PageCounts." + c.Name + ".one", c.Counted.One), ("PageCounts." + c.Name, c.Counted.Many) }));
 
     private static string[] Holes(string text) => Regex.Matches(text, @"\{\d\}").Select(m => m.Value).OrderBy(h => h).ToArray();
 
@@ -66,7 +67,7 @@ public class TextTests
         engine.Execute(Texts.Words.Script(isChinese: true));
 
         Assert.Equal("正在播放", engine.Evaluate("window.__slradioWords.playing").AsString());
-        Assert.Equal(Texts.Page.Count, (int)engine.Evaluate("Object.keys(window.__slradioWords).length").AsNumber());
+        Assert.Equal(Texts.Page.Count + 2 * Texts.PageCounts.Count, (int)engine.Evaluate("Object.keys(window.__slradioWords).length").AsNumber());
 
         engine.Execute(Texts.Words.Script(isChinese: false));
 

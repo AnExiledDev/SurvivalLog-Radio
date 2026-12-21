@@ -28,6 +28,7 @@ internal sealed class RadioPage : IRadioPage
         _page = new WebPage(typeof(RadioPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = Texts.Words.Script,
+            ToolkitScripts = new[] { WebPage.Text },
         };
     }
 

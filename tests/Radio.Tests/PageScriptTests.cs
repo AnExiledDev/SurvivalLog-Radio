@@ -429,6 +429,39 @@ public class PageScriptTests
     }
 
     [Fact]
+    public void ACountOfOneReadsAsOne()
+    {
+        var page = OnRadio();
+
+        page.Now(NowView.Off(70, new StatusLine("retrying", "1", Tone.Waiting)));
+        Assert.Contains("Lost the signal. Trying again in 1 second.", page.Text("shown('.slr-now')"));
+
+        page.Now(NowView.Off(70, new StatusLine("retrying", "5", Tone.Waiting)));
+        Assert.Contains("Lost the signal. Trying again in 5 seconds.", page.Text("shown('.slr-now')"));
+
+        page.Click("act('tab', 'music')");
+        page.List(Songs("a.mp3"));
+        Assert.Equal("1 song in C:/Music", page.Text("shown('.slr-note')"));
+
+        page.Words(isChinese: true);
+        page.List(Songs("a.mp3", "b.mp3"));
+        Assert.Equal("C:/Music 里有 2 首歌", page.Text("shown('.slr-note')"));
+    }
+
+    [Fact]
+    public void TheLineUnderAStationIsAListInTheGamesLanguage()
+    {
+        var page = OnRadio();
+
+        Assert.Contains("CN, MP3, 128 kbps", page.Text("act('play', 'a').textContent"));
+
+        page.Words(isChinese: true);
+        page.List(Stations(Tab.Popular, "a", "b"));
+
+        Assert.Contains("CN、MP3、128 kbps", page.Text("act('play', 'a').textContent"));
+    }
+
+    [Fact]
     public void TheWordsFollowTheGameLanguage()
     {
         var page = OnRadio();

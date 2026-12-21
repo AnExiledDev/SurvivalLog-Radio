@@ -25,6 +25,8 @@ internal sealed class PageScript
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 
+        // The plugin sends the Toolkit's text.js just ahead of page.js, so it is there whichever loads first.
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
         _engine.Execute(Resource("Radio.page.js"));
         Hear();
     }

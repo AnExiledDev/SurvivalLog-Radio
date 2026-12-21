@@ -41,12 +41,17 @@
   // The Toolkit's check of the game's record player screen, which hands each one shown to patchPage.
   var watch = null;
 
-  // The plugin hands the words over before its first call, so a missing one only shows its key.
+  // The plugin hands the words over before its first call, so a missing one only shows its key. A word with a form
+  // for one is a count, and its first fill-in is the number.
   function say(key) {
     var words = window.__slradioWords || {};
+    var args = Array.prototype.slice.call(arguments, 1);
+
+    if (words[key + '.one'] !== undefined) return window.ExiledText.countNamed.apply(null, [words, key, Number(args[0])].concat(args.slice(1)));
+
     var text = words[key] || key;
 
-    for (var i = 1; i < arguments.length; i++) text = text.split('{' + (i - 1) + '}').join(String(arguments[i]));
+    for (var i = 0; i < args.length; i++) text = text.split('{' + i + '}').join(String(args[i]));
 
     return text;
   }
@@ -378,7 +383,7 @@
     return '<span class="playing-tag"><span class="bars"><i></i><i></i><i></i></span>' + esc(say('playingTag')) + '</span>';
   }
 
-  // A station row is {id, name, meta}; a song row is its file name.
+  // A station row is {id, name, meta}, meta being the parts of the line under the name; a song row is its file name.
   function rowHtml(row, index) {
     var isOn = !!(now && now.on);
 
@@ -391,9 +396,10 @@
 
     var isPlaying = isOn && now.kind === 'station' && now.id === row.id;
     var isStarred = stars[row.id] === true;
+    var meta = (row.meta || []).join(say('listComma'));
 
     return '<div' + act('play', row.id, 'slr-row' + (isPlaying ? ' is-playing' : '')) + '>'
-      + '<span class="slr-rn"><b>' + esc(row.name) + '</b>' + (row.meta ? '<i>' + esc(row.meta) + '</i>' : '') + '</span>'
+      + '<span class="slr-rn"><b>' + esc(row.name) + '</b>' + (meta ? '<i>' + esc(meta) + '</i>' : '') + '</span>'
       + (isPlaying ? playingTag() : '')
       + '<button' + act('fav', row.id, 'slr-star' + (isStarred ? ' on' : '')) + ' title="' + esc(say(isStarred ? 'unstar' : 'star')) + '">' + STAR_SVG + '</button></div>';
   }

@@ -19,12 +19,14 @@
     <Compile Include="$(ToolkitSrc)\Core\PageWords.cs" Link="Toolkit\PageWords.cs" />
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\JoinTexts.cs" Link="Toolkit\JoinTexts.cs" />
   </ItemGroup>
 
   <!-- The page script, as the plugin ships it, run in Jint with the Toolkit's page API against a fake Root.html and music screen. -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\src\Radio\page.js" LogicalName="Radio.page.js" Link="page.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\api.js" LogicalName="ExiledToolkit.api.js" Link="Toolkit\api.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\text.js" LogicalName="ExiledToolkit.text.js" Link="Toolkit\text.js" />
     <EmbeddedResource Include="FakePage.js" LogicalName="Radio.Tests.FakePage.js" />
   </ItemGroup>
 

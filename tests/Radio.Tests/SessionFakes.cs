@@ -119,7 +119,7 @@ internal sealed class FakeGame : IRadioGame
 /// <summary>The Radio tab as page.js would draw it. It knows only the words page.js knows, so a key it lacks fails the test.</summary>
 internal sealed class FakePage : IRadioPage
 {
-    private static readonly HashSet<string> Words = new(Texts.Page.Select(w => w.Key)) { "" };
+    private static readonly HashSet<string> Words = new(Texts.Page.Select(w => w.Key).Concat(Texts.PageCounts.Select(c => c.Name))) { "" };
     private static readonly HashSet<string> Tones = new() { "", "good", "wait", "bad" };
 
     public bool IsChinese { get; set; }

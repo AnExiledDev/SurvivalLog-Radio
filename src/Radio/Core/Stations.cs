@@ -42,8 +42,8 @@ public sealed class Station
 
     public static Station FromLink(Uri link) => new(LinkPrefix + link.AbsoluteUri, link.Host, link.AbsoluteUri, "", "", 0);
 
-    /// <summary>The small line under the name: country, format and quality, whichever are known.</summary>
-    public string Details()
+    /// <summary>What goes in the small line under the name: country, format and quality, whichever are known. The page joins them.</summary>
+    public IReadOnlyList<string> Details()
     {
         var parts = new List<string>(3);
 
@@ -53,7 +53,7 @@ public sealed class Station
 
         if (Bitrate > 0) parts.Add(Bitrate.ToString(CultureInfo.InvariantCulture) + " kbps");
 
-        return string.Join(", ", parts);
+        return parts;
     }
 }
 

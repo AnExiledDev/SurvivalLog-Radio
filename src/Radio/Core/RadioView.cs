@@ -89,7 +89,7 @@ public static class RadioView
         json.WriteEndObject();
     });
 
-    /// <summary>One object per station: its id, its name, and the small line under it.</summary>
+    /// <summary>One object per station: its id, its name, and the parts of the small line under it.</summary>
     public static string StationRows(IReadOnlyList<Station> stations) => Write(json =>
     {
         json.WriteStartArray();
@@ -99,7 +99,11 @@ public static class RadioView
             json.WriteStartObject();
             json.WriteString("id", station.Id);
             json.WriteString("name", station.Name);
-            json.WriteString("meta", station.Details());
+            json.WriteStartArray("meta");
+
+            foreach (var part in station.Details()) json.WriteStringValue(part);
+
+            json.WriteEndArray();
             json.WriteEndObject();
         }
 
