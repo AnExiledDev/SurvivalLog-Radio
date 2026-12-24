@@ -23,7 +23,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [/list]
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
-Works in English and Chinese. The tab, the buttons and the messages follow the game's language.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. The tab, the buttons and the messages follow the game's language.
 
 [size=5]Known issues[/size]
 [list]
@@ -40,7 +40,7 @@ Works in English and Chinese. The tab, the buttons and the messages follow the g
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*]Windows 10 or 11.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 or newer. Radio does not load without it. It also lets settings you change on the Mod Manager's Mods screen apply without a restart.[/*]
@@ -92,7 +92,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [/list]
 Radio 不会修改游戏文件，也不会往存档里添加任何内容，随时可以移除。
 
-支持英文和中文。标签页、按钮和提示会跟随游戏语言。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。标签页、按钮和提示会跟随游戏语言。
 
 [size=5]已知问题[/size]
 [list]
@@ -108,7 +108,7 @@ Radio 不会修改游戏文件，也不会往存档里添加任何内容，随�
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*]Windows 10 或 11。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 或更新版本。没有它本模组不会加载。有了它，在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]

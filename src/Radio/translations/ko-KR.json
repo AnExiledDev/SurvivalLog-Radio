@@ -1,0 +1,335 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Radio.Texts.ToastSource": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "라디오"
+    },
+    "Radio.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "먼저 게임을 불러오세요."
+    },
+    "Radio.Texts.NoPower": {
+      "en": "The radio needs power, like a record.",
+      "zh": "收音机和唱片一样需要电。",
+      "text": "라디오도 음반처럼 전력이 필요합니다."
+    },
+    "Radio.Texts.PowerCut": {
+      "en": "The power went out, so the radio stopped.",
+      "zh": "停电了，收音机已停止。",
+      "text": "정전되어 라디오가 멈췄습니다."
+    },
+    "Radio.Texts.PlayerGone": {
+      "en": "The record player is gone, so the radio stopped.",
+      "zh": "唱片机不见了，收音机已停止。",
+      "text": "레코드플레이어가 없어져 라디오가 멈췄습니다."
+    },
+    "Radio.Texts.NotALink": {
+      "en": "That isn't a web link. Stream links start with http:// or https://.",
+      "zh": "这不是网址。电台链接以 http:// 或 https:// 开头。",
+      "text": "웹 링크가 아닙니다. 스트림 링크는 http:// 또는 https://로 시작합니다."
+    },
+    "Radio.Texts.ClipboardEmpty": {
+      "en": "There is no text to paste.",
+      "zh": "剪贴板里没有文字。",
+      "text": "붙여 넣을 텍스트가 없습니다."
+    },
+    "Radio.Texts.FolderFailed": {
+      "en": "Couldn't open the music folder: {0}",
+      "zh": "无法打开音乐文件夹：{0}",
+      "text": "음악 폴더를 열 수 없습니다: {0}"
+    },
+    "Radio.Texts.FavoritesUnreadable": {
+      "en": "Your favorites file couldn't be read, so stars won't be saved. See BepInEx/LogOutput.log.",
+      "zh": "无法读取收藏文件，收藏不会被保存。详见 BepInEx/LogOutput.log。",
+      "text": "즐겨찾기 파일을 읽을 수 없어 즐겨찾기가 저장되지 않습니다. BepInEx/LogOutput.log를 확인하세요."
+    },
+    "Radio.Texts.Failed": {
+      "en": "Radio failed, see BepInEx/LogOutput.log.",
+      "zh": "收音机出错，详见 BepInEx/LogOutput.log。",
+      "text": "라디오에 오류가 발생했습니다. BepInEx/LogOutput.log를 확인하세요."
+    },
+    "Radio.Texts.StoppedBecause": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0}: {1}"
+    },
+    "Radio.Texts.Connecting": {
+      "en": "Connecting...",
+      "zh": "正在连接...",
+      "text": "연결 중..."
+    },
+    "Radio.Texts.Playing": {
+      "en": "Playing",
+      "zh": "正在播放",
+      "text": "플레이 중"
+    },
+    "Radio.Texts.Buffering": {
+      "en": "Waiting for the signal...",
+      "zh": "等待信号...",
+      "text": "신호를 기다리는 중..."
+    },
+    "Radio.Texts.CannotConnect": {
+      "en": "Can't connect to this station.",
+      "zh": "无法连接这个电台。",
+      "text": "이 방송국에 연결할 수 없습니다."
+    },
+    "Radio.Texts.NotAStream": {
+      "en": "This link isn't a radio stream.",
+      "zh": "这个链接不是电台。",
+      "text": "이 링크는 라디오 스트림이 아닙니다."
+    },
+    "Radio.Texts.Unsupported": {
+      "en": "This station sends {0}, which the radio can't play.",
+      "zh": "这个电台的格式是 {0}，收音机无法播放。",
+      "text": "이 방송국의 형식은 {0}이며, 라디오에서 재생할 수 없습니다."
+    },
+    "Radio.Texts.Refused": {
+      "en": "The station won't play right now ({0}).",
+      "zh": "这个电台现在无法播放（{0}）。",
+      "text": "지금은 이 방송국을 재생할 수 없습니다({0})."
+    },
+    "Radio.Texts.NoSongs": {
+      "en": "None of the songs in the music folder could be played.",
+      "zh": "音乐文件夹里的歌都无法播放。",
+      "text": "음악 폴더에 재생할 수 있는 노래가 없습니다."
+    },
+    "Radio.Texts.Ended": {
+      "en": "The recording ended.",
+      "zh": "录音已播完。",
+      "text": "녹음이 끝났습니다."
+    },
+    "Radio.Texts.Away": {
+      "en": "Paused while you're away from home.",
+      "zh": "离家时暂停。",
+      "text": "집을 비운 동안 일시정지됩니다."
+    },
+    "Radio.Texts.MyMusic": {
+      "en": "My music",
+      "zh": "我的音乐",
+      "text": "내 음악"
+    },
+    "Radio.Texts.Page.tabRecords": {
+      "en": "Records",
+      "zh": "唱片",
+      "text": "음반"
+    },
+    "Radio.Texts.Page.popular": {
+      "en": "Popular",
+      "zh": "热门",
+      "text": "인기"
+    },
+    "Radio.Texts.Page.china": {
+      "en": "China",
+      "zh": "中国",
+      "text": "중국"
+    },
+    "Radio.Texts.Page.chinese": {
+      "en": "Chinese",
+      "zh": "中文",
+      "text": "중국어"
+    },
+    "Radio.Texts.Page.favorites": {
+      "en": "Favorites",
+      "zh": "收藏",
+      "text": "즐겨찾기"
+    },
+    "Radio.Texts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "검색"
+    },
+    "Radio.Texts.Page.searchHint": {
+      "en": "Station name",
+      "zh": "电台名称",
+      "text": "방송국 이름"
+    },
+    "Radio.Texts.Page.linkHint": {
+      "en": "Stream link",
+      "zh": "电台链接",
+      "text": "스트림 링크"
+    },
+    "Radio.Texts.Page.paste": {
+      "en": "Paste",
+      "zh": "粘贴",
+      "text": "붙여 넣기"
+    },
+    "Radio.Texts.Page.play": {
+      "en": "Play",
+      "zh": "播放",
+      "text": "재생"
+    },
+    "Radio.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "중지"
+    },
+    "Radio.Texts.Page.next": {
+      "en": "Next",
+      "zh": "下一首",
+      "text": "다음"
+    },
+    "Radio.Texts.Page.volume": {
+      "en": "Volume",
+      "zh": "音量",
+      "text": "음량"
+    },
+    "Radio.Texts.Page.off": {
+      "en": "The radio is off.",
+      "zh": "收音机已关闭。",
+      "text": "라디오가 꺼져 있습니다."
+    },
+    "Radio.Texts.Page.star": {
+      "en": "Add to favorites",
+      "zh": "加入收藏",
+      "text": "즐겨찾기에 추가"
+    },
+    "Radio.Texts.Page.unstar": {
+      "en": "Remove from favorites",
+      "zh": "取消收藏",
+      "text": "즐겨찾기에서 제거"
+    },
+    "Radio.Texts.Page.radioHere": {
+      "en": "The radio is playing on this record player.",
+      "zh": "这台唱片机正在播放收音机。",
+      "text": "이 레코드플레이어에서 라디오가 재생 중입니다."
+    },
+    "Radio.Texts.Page.elsewhere": {
+      "en": "Playing on another record player. Pick a station to play it here.",
+      "zh": "正在另一台唱片机上播放。选一个电台就能在这里播放。",
+      "text": "다른 레코드플레이어에서 재생 중입니다. 여기서 들으려면 방송국을 고르세요."
+    },
+    "Radio.Texts.Page.loading": {
+      "en": "Loading...",
+      "zh": "加载中...",
+      "text": "불러오는 중..."
+    },
+    "Radio.Texts.Page.listFailed": {
+      "en": "Couldn't load the station list. Check your internet connection and try again.",
+      "zh": "无法加载电台列表。请检查网络后重试。",
+      "text": "방송국 목록을 불러올 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+    },
+    "Radio.Texts.Page.noStations": {
+      "en": "No stations found.",
+      "zh": "没有找到电台。",
+      "text": "방송국을 찾을 수 없습니다."
+    },
+    "Radio.Texts.Page.typeToSearch": {
+      "en": "Type a station name and press Search.",
+      "zh": "输入电台名称后点击「搜索」。",
+      "text": "방송국 이름을 입력하고 '검색'을 누르세요."
+    },
+    "Radio.Texts.Page.noFavorites": {
+      "en": "Press the star next to a station to keep it here.",
+      "zh": "点击电台旁的星标，就能在这里找到它。",
+      "text": "방송국 옆의 별을 누르면 여기에 보관됩니다."
+    },
+    "Radio.Texts.Page.scanning": {
+      "en": "Looking for songs...",
+      "zh": "正在查找歌曲...",
+      "text": "노래를 찾는 중..."
+    },
+    "Radio.Texts.Page.noSongsIn": {
+      "en": "No songs in {0}. Put MP3, M4A, AAC, WMA, WAV or FLAC files there, then press Scan again.",
+      "zh": "{0} 里没有歌曲。放入 MP3、M4A、AAC、WMA、WAV 或 FLAC 文件后点击「重新查找」。",
+      "text": "{0}에 노래가 없습니다. MP3, M4A, AAC, WMA, WAV, FLAC 파일을 넣은 다음 '다시 찾기'를 누르세요."
+    },
+    "Radio.Texts.Page.openFolder": {
+      "en": "Open folder",
+      "zh": "打开文件夹",
+      "text": "폴더 열기"
+    },
+    "Radio.Texts.Page.scanAgain": {
+      "en": "Scan again",
+      "zh": "重新查找",
+      "text": "다시 찾기"
+    },
+    "Radio.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "Radio.Texts.PageCounts.retrying.One": {
+      "en": "Lost the signal. Trying again in {0} second.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "신호가 끊겼습니다. {0}초 후 다시 시도합니다."
+    },
+    "Radio.Texts.PageCounts.retrying.Many": {
+      "en": "Lost the signal. Trying again in {0} seconds.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "신호가 끊겼습니다. {0}초 후 다시 시도합니다.",
+      "counts": {
+        "other": "신호가 끊겼습니다. {0}초 후 다시 시도합니다."
+      }
+    },
+    "Radio.Texts.PageCounts.songsIn.One": {
+      "en": "{0} song in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{1}에 노래 {0}곡"
+    },
+    "Radio.Texts.PageCounts.songsIn.Many": {
+      "en": "{0} songs in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{1}에 노래 {0}곡",
+      "counts": {
+        "other": "{1}에 노래 {0}곡"
+      }
+    },
+    "Radio.about.Name": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "라디오"
+    },
+    "Radio.about.Description": {
+      "en": "Adds a Radio tab to the record player. Search thousands of internet radio stations from around the world, Chinese stations included, paste a stream link, or play the songs in your own music folder. The radio plays instead of the game's music, follows the music volume slider, needs power like a record, and gives the same morale as a record.",
+      "zh": "为唱片机加入「收音机」标签页。可以搜索全世界成千上万个网络电台（包括中国电台），粘贴直播链接，或播放你自己音乐文件夹里的歌曲。收音机会代替游戏音乐播放，跟随音乐音量滑块，像唱片一样需要电力，也和唱片一样提升心态。",
+      "text": "레코드플레이어에 라디오 탭을 추가합니다. 중국 방송국을 포함해 전 세계 수천 개의 인터넷 라디오 방송국을 검색하거나, 스트림 링크를 붙여 넣거나, 내 음악 폴더의 노래를 재생할 수 있습니다. 라디오는 게임 음악 대신 재생되고, 음악 음량 슬라이더를 따르며, 음반처럼 전력이 필요하고, 음반과 같은 사기를 줍니다."
+    },
+    "Radio.config.Diagnostics.LogToFile": {
+      "en": "When true, what Radio does is also written to BepInEx\\radio.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，收音机模组的操作也会写入 BepInEx\\radio.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "true면 Radio가 한 일을 BepInEx\\radio.log에도 기록하며, 이 파일은 게임을 다시 시작해도 남습니다. 문제를 신고할 때 켜세요."
+    },
+    "Radio.config.General.Volume": {
+      "en": "How loud the radio plays, from 0 to 100. 100 by default. The game's music volume turns it down on top of this. The slider on the Radio tab changes this setting too.",
+      "zh": "收音机的音量，可设为 0 到 100，默认 100。游戏的音乐音量会在此基础上再调低。「收音机」标签页上的滑块也会改这项设置。",
+      "text": "라디오의 음량으로, 0에서 100까지입니다. 기본값은 100입니다. 게임의 음악 음량에 따라 여기서 더 작아집니다. 라디오 탭의 슬라이더로도 이 설정이 바뀝니다."
+    },
+    "Radio.config.General.PlayWhileExploring": {
+      "en": "When true, the radio keeps playing when you go out to explore. When false, it stops when you leave home and comes back on when you get home.",
+      "zh": "设为 true 时，出门探索时收音机继续播放。设为 false 时，离家时收音机停止，回家后自动重新播放。",
+      "text": "true면 탐색하러 나가도 라디오가 계속 재생됩니다. false면 집을 나설 때 멈추고 집에 돌아오면 다시 켜집니다."
+    },
+    "Radio.config.General.MusicFolder": {
+      "en": "The folder the My music tab plays songs from, subfolders included. Leave it empty to use BepInEx\\Radio Music, which is made the first time you open My music. It plays mp3, m4a, aac, wma, wav, flac and mp4 files, up to 5000 songs.",
+      "zh": "「我的音乐」标签页播放歌曲的文件夹，包括其中的子文件夹。留空则使用 BepInEx\\Radio Music，第一次打开「我的音乐」时会自动创建。支持 mp3、m4a、aac、wma、wav、flac 和 mp4 文件，最多 5000 首。",
+      "text": "내 음악 탭에서 재생할 노래가 있는 폴더이며, 하위 폴더도 포함합니다. 비워 두면 BepInEx\\Radio Music을 사용하며, 이 폴더는 내 음악을 처음 열 때 만들어집니다. mp3, m4a, aac, wma, wav, flac, mp4 파일을 최대 5000곡까지 재생합니다."
+    },
+    "Radio.config.General.ResumeOnLoad": {
+      "en": "When true, loading a save plays the station or song that was playing when you last left that save, on the same record player. When false, the radio and its record player stay off after a load.",
+      "zh": "设为 true 时，载入存档后会在同一台唱片机上接着播放上次离开该存档时正在播放的电台或歌曲。设为 false 时，载入存档后收音机和它用的那台唱片机都保持关闭。",
+      "text": "true면 세이브를 불러올 때, 그 세이브를 마지막으로 나갈 때 재생 중이던 방송국이나 노래를 같은 레코드플레이어에서 재생합니다. false면 불러온 뒤 라디오와 그 레코드플레이어가 꺼진 상태로 있습니다."
+    },
+    "Radio.config.Interface.UiScale": {
+      "en": "How big Radio's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Radio 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Radio의 창, 패널, 메시지 크기(퍼센트)로, 75에서 200까지입니다. 0으로 하면 Exiled's Toolkit의 UiScale 설정을 씁니다."
+    },
+    "Radio.config.Morale.GiveMorale": {
+      "en": "When true, listening to the radio at home gives morale the way a record does. A song from your music folder gives it when it plays to the end, and a station gives it after StreamMoraleMinutes of listening. Records only give morale once a day, and the radio counts toward that same once a day.",
+      "zh": "设为 true 时，在家听收音机会像听唱片一样提升心态。音乐文件夹里的歌完整播放后提升，电台在收听 StreamMoraleMinutes 分钟后提升。唱片每天只提升一次心态，收音机和唱片共用这一次。",
+      "text": "true면 집에서 라디오를 들을 때 음반처럼 사기가 오릅니다. 음악 폴더의 노래는 끝까지 재생되면, 방송국은 StreamMoraleMinutes분 동안 들으면 사기를 줍니다. 음반은 하루에 한 번만 사기를 주며, 라디오도 그 하루 한 번에 포함됩니다."
+    },
+    "Radio.config.Morale.StreamMoraleMinutes": {
+      "en": "How many minutes you listen to a station before it gives the morale of one record played to the end. You can set it from 1 to 60. 3 by default.",
+      "zh": "收听电台多少分钟后，提升相当于完整播放一张唱片的心态。可设为 1 到 60，默认 3。",
+      "text": "방송국을 몇 분 동안 들어야 음반 한 장을 끝까지 들은 만큼의 사기를 주는지 정합니다. 1에서 60까지 설정할 수 있습니다. 기본값은 3입니다."
+    }
+  }
+}

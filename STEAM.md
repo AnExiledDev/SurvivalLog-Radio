@@ -5,7 +5,7 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
 [url=https://sldb.core-directive.com/mods/radio/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
 
 [h2]Before you subscribe[/h2]
@@ -15,7 +15,7 @@ Description (Steam BBCode):
 [*]Windows 10 or 11. On an N edition of Windows, install Microsoft's Media Feature Pack first.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Radio adds a Radio tab to the record player's music screen. Pick from thousands of internet radio stations from around the world, Chinese stations included, paste a stream link, or play the songs in your own music folder. It plays through the record player instead of the game's music.
@@ -28,6 +28,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [*][b]Works like a record:[/b] the record player uses power, and the radio stops when the power goes out. It gives the same morale as a record, once a day.[/*]
 [*][b]Picks up where you left off:[/b] load a save and the station or song you left playing comes back on.[/*]
 [*][b]Its own volume,[/b] and it tries again by itself when a station drops.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -53,7 +54,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\radio.log. If a station won't p
 [*]需要 Windows 10 或 11。如果你用的是 Windows N 版，请先安装微软的 Media Feature Pack（媒体功能包）。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全世界成千上万个网络电台里挑选，中国电台也有；也可以粘贴电台链接，或播放你自己音乐文件夹里的歌。收音机通过唱片机播放，代替游戏音乐。
@@ -66,6 +67,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [*][b]和唱片一样：[/b]唱片机会耗电，停电时收音机会停止。它和唱片一样提升心态，每天一次。[/*]
 [*][b]接着上次播放：[/b]载入存档后，上次正在播放的电台或歌曲会接着播放。[/*]
 [*][b]单独的音量，[/b]电台断线时还会自动重连。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

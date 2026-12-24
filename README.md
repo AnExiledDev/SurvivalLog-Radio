@@ -22,7 +22,7 @@ Open a record player the way you normally do. The music screen now has two tabs 
 
 There are no keys. The new buttons are the Records and Radio tabs, the list tabs, Search, the star on each station, Paste, Play, Stop, Next, the volume slider, and Open folder and Scan again on the My music tab.
 
-Works in English and Chinese. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
 
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
@@ -39,7 +39,7 @@ Radio does not edit game files and puts nothing in your save. You can remove it 
 
 ## Requirements
 
-- Survival Log 1.2.24510. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24806. It is built for this version, so a game update can break it until the mod is updated.
 - Windows 10 or 11.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.

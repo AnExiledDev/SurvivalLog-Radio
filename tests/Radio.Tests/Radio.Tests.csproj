@@ -41,4 +41,9 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="$(ToolkitSrc)\Core\TranslationFile.cs" Link="Toolkit\TranslationFile.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TranslationCheck.cs" Link="Toolkit\TranslationCheck.cs" />
+    <EmbeddedResource Include="..\..\src\Radio\translations\*.json" LogicalName="Radio.translations.%(Filename)%(Extension)" Link="translations\%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

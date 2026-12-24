@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Radio.Texts.ToastSource": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "Radio"
+    },
+    "Radio.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "Chargez d'abord une partie."
+    },
+    "Radio.Texts.NoPower": {
+      "en": "The radio needs power, like a record.",
+      "zh": "收音机和唱片一样需要电。",
+      "text": "La radio a besoin d'énergie, comme un disque."
+    },
+    "Radio.Texts.PowerCut": {
+      "en": "The power went out, so the radio stopped.",
+      "zh": "停电了，收音机已停止。",
+      "text": "Le courant a été coupé, la radio s'est arrêtée."
+    },
+    "Radio.Texts.PlayerGone": {
+      "en": "The record player is gone, so the radio stopped.",
+      "zh": "唱片机不见了，收音机已停止。",
+      "text": "Le tourne-disque n'est plus là, la radio s'est arrêtée."
+    },
+    "Radio.Texts.NotALink": {
+      "en": "That isn't a web link. Stream links start with http:// or https://.",
+      "zh": "这不是网址。电台链接以 http:// 或 https:// 开头。",
+      "text": "Ce n'est pas un lien web. Les liens de flux commencent par http:// ou https://."
+    },
+    "Radio.Texts.ClipboardEmpty": {
+      "en": "There is no text to paste.",
+      "zh": "剪贴板里没有文字。",
+      "text": "Il n'y a pas de texte à coller."
+    },
+    "Radio.Texts.FolderFailed": {
+      "en": "Couldn't open the music folder: {0}",
+      "zh": "无法打开音乐文件夹：{0}",
+      "text": "Impossible d'ouvrir le dossier de musique : {0}"
+    },
+    "Radio.Texts.FavoritesUnreadable": {
+      "en": "Your favorites file couldn't be read, so stars won't be saved. See BepInEx/LogOutput.log.",
+      "zh": "无法读取收藏文件，收藏不会被保存。详见 BepInEx/LogOutput.log。",
+      "text": "Impossible de lire le fichier des favoris, ils ne seront donc pas enregistrés. Voir BepInEx/LogOutput.log."
+    },
+    "Radio.Texts.Failed": {
+      "en": "Radio failed, see BepInEx/LogOutput.log.",
+      "zh": "收音机出错，详见 BepInEx/LogOutput.log。",
+      "text": "Erreur de la radio, voir BepInEx/LogOutput.log."
+    },
+    "Radio.Texts.StoppedBecause": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0} : {1}"
+    },
+    "Radio.Texts.Connecting": {
+      "en": "Connecting...",
+      "zh": "正在连接...",
+      "text": "Connexion..."
+    },
+    "Radio.Texts.Playing": {
+      "en": "Playing",
+      "zh": "正在播放",
+      "text": "En cours"
+    },
+    "Radio.Texts.Buffering": {
+      "en": "Waiting for the signal...",
+      "zh": "等待信号...",
+      "text": "En attente du signal..."
+    },
+    "Radio.Texts.CannotConnect": {
+      "en": "Can't connect to this station.",
+      "zh": "无法连接这个电台。",
+      "text": "Impossible de se connecter à cette station."
+    },
+    "Radio.Texts.NotAStream": {
+      "en": "This link isn't a radio stream.",
+      "zh": "这个链接不是电台。",
+      "text": "Ce lien n'est pas un flux radio."
+    },
+    "Radio.Texts.Unsupported": {
+      "en": "This station sends {0}, which the radio can't play.",
+      "zh": "这个电台的格式是 {0}，收音机无法播放。",
+      "text": "Cette station diffuse en {0}, un format que la radio ne peut pas lire."
+    },
+    "Radio.Texts.Refused": {
+      "en": "The station won't play right now ({0}).",
+      "zh": "这个电台现在无法播放（{0}）。",
+      "text": "Cette station est indisponible pour le moment ({0})."
+    },
+    "Radio.Texts.NoSongs": {
+      "en": "None of the songs in the music folder could be played.",
+      "zh": "音乐文件夹里的歌都无法播放。",
+      "text": "Aucune chanson du dossier de musique n'a pu être lue."
+    },
+    "Radio.Texts.Ended": {
+      "en": "The recording ended.",
+      "zh": "录音已播完。",
+      "text": "L'enregistrement est terminé."
+    },
+    "Radio.Texts.Away": {
+      "en": "Paused while you're away from home.",
+      "zh": "离家时暂停。",
+      "text": "En pause pendant votre absence."
+    },
+    "Radio.Texts.MyMusic": {
+      "en": "My music",
+      "zh": "我的音乐",
+      "text": "Ma musique"
+    },
+    "Radio.Texts.Page.tabRecords": {
+      "en": "Records",
+      "zh": "唱片",
+      "text": "Disques"
+    },
+    "Radio.Texts.Page.popular": {
+      "en": "Popular",
+      "zh": "热门",
+      "text": "Populaires"
+    },
+    "Radio.Texts.Page.china": {
+      "en": "China",
+      "zh": "中国",
+      "text": "Chine"
+    },
+    "Radio.Texts.Page.chinese": {
+      "en": "Chinese",
+      "zh": "中文",
+      "text": "En chinois"
+    },
+    "Radio.Texts.Page.favorites": {
+      "en": "Favorites",
+      "zh": "收藏",
+      "text": "Favoris"
+    },
+    "Radio.Texts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "Rechercher"
+    },
+    "Radio.Texts.Page.searchHint": {
+      "en": "Station name",
+      "zh": "电台名称",
+      "text": "Nom de la station"
+    },
+    "Radio.Texts.Page.linkHint": {
+      "en": "Stream link",
+      "zh": "电台链接",
+      "text": "Lien du flux"
+    },
+    "Radio.Texts.Page.paste": {
+      "en": "Paste",
+      "zh": "粘贴",
+      "text": "Coller"
+    },
+    "Radio.Texts.Page.play": {
+      "en": "Play",
+      "zh": "播放",
+      "text": "Lire"
+    },
+    "Radio.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "Arrêter"
+    },
+    "Radio.Texts.Page.next": {
+      "en": "Next",
+      "zh": "下一首",
+      "text": "Suivant"
+    },
+    "Radio.Texts.Page.volume": {
+      "en": "Volume",
+      "zh": "音量",
+      "text": "Volume"
+    },
+    "Radio.Texts.Page.off": {
+      "en": "The radio is off.",
+      "zh": "收音机已关闭。",
+      "text": "La radio est éteinte."
+    },
+    "Radio.Texts.Page.star": {
+      "en": "Add to favorites",
+      "zh": "加入收藏",
+      "text": "Ajouter aux favoris"
+    },
+    "Radio.Texts.Page.unstar": {
+      "en": "Remove from favorites",
+      "zh": "取消收藏",
+      "text": "Retirer des favoris"
+    },
+    "Radio.Texts.Page.radioHere": {
+      "en": "The radio is playing on this record player.",
+      "zh": "这台唱片机正在播放收音机。",
+      "text": "La radio passe sur ce tourne-disque."
+    },
+    "Radio.Texts.Page.elsewhere": {
+      "en": "Playing on another record player. Pick a station to play it here.",
+      "zh": "正在另一台唱片机上播放。选一个电台就能在这里播放。",
+      "text": "En lecture sur un autre tourne-disque. Choisissez une station pour l'écouter ici."
+    },
+    "Radio.Texts.Page.loading": {
+      "en": "Loading...",
+      "zh": "加载中...",
+      "text": "Chargement..."
+    },
+    "Radio.Texts.Page.listFailed": {
+      "en": "Couldn't load the station list. Check your internet connection and try again.",
+      "zh": "无法加载电台列表。请检查网络后重试。",
+      "text": "Impossible de charger la liste des stations. Vérifiez votre connexion internet et réessayez."
+    },
+    "Radio.Texts.Page.noStations": {
+      "en": "No stations found.",
+      "zh": "没有找到电台。",
+      "text": "Aucune station trouvée."
+    },
+    "Radio.Texts.Page.typeToSearch": {
+      "en": "Type a station name and press Search.",
+      "zh": "输入电台名称后点击「搜索」。",
+      "text": "Saisissez un nom de station et appuyez sur « Rechercher »."
+    },
+    "Radio.Texts.Page.noFavorites": {
+      "en": "Press the star next to a station to keep it here.",
+      "zh": "点击电台旁的星标，就能在这里找到它。",
+      "text": "Appuyez sur l'étoile à côté d'une station pour la garder ici."
+    },
+    "Radio.Texts.Page.scanning": {
+      "en": "Looking for songs...",
+      "zh": "正在查找歌曲...",
+      "text": "Recherche de chansons..."
+    },
+    "Radio.Texts.Page.noSongsIn": {
+      "en": "No songs in {0}. Put MP3, M4A, AAC, WMA, WAV or FLAC files there, then press Scan again.",
+      "zh": "{0} 里没有歌曲。放入 MP3、M4A、AAC、WMA、WAV 或 FLAC 文件后点击「重新查找」。",
+      "text": "Aucune chanson dans {0}. Mettez-y des fichiers MP3, M4A, AAC, WMA, WAV ou FLAC, puis appuyez sur « Actualiser »."
+    },
+    "Radio.Texts.Page.openFolder": {
+      "en": "Open folder",
+      "zh": "打开文件夹",
+      "text": "Ouvrir le dossier"
+    },
+    "Radio.Texts.Page.scanAgain": {
+      "en": "Scan again",
+      "zh": "重新查找",
+      "text": "Actualiser"
+    },
+    "Radio.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "Radio.Texts.PageCounts.retrying.One": {
+      "en": "Lost the signal. Trying again in {0} second.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "Signal perdu. Nouvel essai dans {0} seconde."
+    },
+    "Radio.Texts.PageCounts.retrying.Many": {
+      "en": "Lost the signal. Trying again in {0} seconds.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "Signal perdu. Nouvel essai dans {0} secondes.",
+      "counts": {
+        "one": "Signal perdu. Nouvel essai dans {0} seconde.",
+        "other": "Signal perdu. Nouvel essai dans {0} secondes."
+      }
+    },
+    "Radio.Texts.PageCounts.songsIn.One": {
+      "en": "{0} song in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{0} chanson dans {1}"
+    },
+    "Radio.Texts.PageCounts.songsIn.Many": {
+      "en": "{0} songs in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{0} chansons dans {1}",
+      "counts": {
+        "one": "{0} chanson dans {1}",
+        "other": "{0} chansons dans {1}"
+      }
+    },
+    "Radio.about.Name": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "Radio"
+    },
+    "Radio.about.Description": {
+      "en": "Adds a Radio tab to the record player. Search thousands of internet radio stations from around the world, Chinese stations included, paste a stream link, or play the songs in your own music folder. The radio plays instead of the game's music, follows the music volume slider, needs power like a record, and gives the same morale as a record.",
+      "zh": "为唱片机加入「收音机」标签页。可以搜索全世界成千上万个网络电台（包括中国电台），粘贴直播链接，或播放你自己音乐文件夹里的歌曲。收音机会代替游戏音乐播放，跟随音乐音量滑块，像唱片一样需要电力，也和唱片一样提升心态。",
+      "text": "Ajoute un onglet Radio au tourne-disque. Cherchez parmi des milliers de radios internet du monde entier, stations chinoises comprises, collez un lien de flux ou écoutez les chansons de votre propre dossier de musique. La radio remplace la musique du jeu, suit le curseur de volume de la musique, a besoin d'énergie comme un disque et donne le même moral qu'un disque."
+    },
+    "Radio.config.Diagnostics.LogToFile": {
+      "en": "When true, what Radio does is also written to BepInEx\\radio.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，收音机模组的操作也会写入 BepInEx\\radio.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "Sur true, ce que fait Radio est aussi écrit dans BepInEx\\radio.log, qui est gardé d'un lancement du jeu à l'autre. Activez-le pour signaler un problème."
+    },
+    "Radio.config.General.Volume": {
+      "en": "How loud the radio plays, from 0 to 100. 100 by default. The game's music volume turns it down on top of this. The slider on the Radio tab changes this setting too.",
+      "zh": "收音机的音量，可设为 0 到 100，默认 100。游戏的音乐音量会在此基础上再调低。「收音机」标签页上的滑块也会改这项设置。",
+      "text": "Volume de la radio, de 0 à 100. 100 par défaut. Le volume de la musique du jeu le baisse encore. Le curseur de l'onglet Radio change aussi ce réglage."
+    },
+    "Radio.config.General.PlayWhileExploring": {
+      "en": "When true, the radio keeps playing when you go out to explore. When false, it stops when you leave home and comes back on when you get home.",
+      "zh": "设为 true 时，出门探索时收音机继续播放。设为 false 时，离家时收音机停止，回家后自动重新播放。",
+      "text": "Sur true, la radio continue quand vous partez en exploration. Sur false, elle s'arrête quand vous quittez la maison et reprend à votre retour."
+    },
+    "Radio.config.General.MusicFolder": {
+      "en": "The folder the My music tab plays songs from, subfolders included. Leave it empty to use BepInEx\\Radio Music, which is made the first time you open My music. It plays mp3, m4a, aac, wma, wav, flac and mp4 files, up to 5000 songs.",
+      "zh": "「我的音乐」标签页播放歌曲的文件夹，包括其中的子文件夹。留空则使用 BepInEx\\Radio Music，第一次打开「我的音乐」时会自动创建。支持 mp3、m4a、aac、wma、wav、flac 和 mp4 文件，最多 5000 首。",
+      "text": "Dossier dont l'onglet Ma musique lit les chansons, sous-dossiers compris. Laissez vide pour utiliser BepInEx\\Radio Music, créé la première fois que vous ouvrez Ma musique. Lit les fichiers mp3, m4a, aac, wma, wav, flac et mp4, jusqu'à 5000 chansons."
+    },
+    "Radio.config.General.ResumeOnLoad": {
+      "en": "When true, loading a save plays the station or song that was playing when you last left that save, on the same record player. When false, the radio and its record player stay off after a load.",
+      "zh": "设为 true 时，载入存档后会在同一台唱片机上接着播放上次离开该存档时正在播放的电台或歌曲。设为 false 时，载入存档后收音机和它用的那台唱片机都保持关闭。",
+      "text": "Sur true, charger une sauvegarde relance la station ou la chanson qui passait quand vous l'avez quittée, sur le même tourne-disque. Sur false, la radio et son tourne-disque restent éteints après un chargement."
+    },
+    "Radio.config.Interface.UiScale": {
+      "en": "How big Radio's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Radio 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages de Radio, en pourcentage, de 75 à 200. Mettez 0 pour utiliser à la place le réglage UiScale d'Exiled's Toolkit."
+    },
+    "Radio.config.Morale.GiveMorale": {
+      "en": "When true, listening to the radio at home gives morale the way a record does. A song from your music folder gives it when it plays to the end, and a station gives it after StreamMoraleMinutes of listening. Records only give morale once a day, and the radio counts toward that same once a day.",
+      "zh": "设为 true 时，在家听收音机会像听唱片一样提升心态。音乐文件夹里的歌完整播放后提升，电台在收听 StreamMoraleMinutes 分钟后提升。唱片每天只提升一次心态，收音机和唱片共用这一次。",
+      "text": "Sur true, écouter la radio à la maison donne du moral comme un disque. Une chanson de votre dossier de musique en donne quand elle est jouée jusqu'au bout, et une station après StreamMoraleMinutes minutes d'écoute. Les disques ne donnent du moral qu'une fois par jour, et la radio compte dans cette même fois."
+    },
+    "Radio.config.Morale.StreamMoraleMinutes": {
+      "en": "How many minutes you listen to a station before it gives the morale of one record played to the end. You can set it from 1 to 60. 3 by default.",
+      "zh": "收听电台多少分钟后，提升相当于完整播放一张唱片的心态。可设为 1 到 60，默认 3。",
+      "text": "Nombre de minutes d'écoute d'une station avant qu'elle donne le moral d'un disque joué jusqu'au bout. Réglable de 1 à 60. 3 par défaut."
+    }
+  }
+}

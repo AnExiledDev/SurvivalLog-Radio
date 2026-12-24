@@ -1,0 +1,335 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Radio.Texts.ToastSource": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "ラジオ"
+    },
+    "Radio.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "先にゲームを読み込んでください。"
+    },
+    "Radio.Texts.NoPower": {
+      "en": "The radio needs power, like a record.",
+      "zh": "收音机和唱片一样需要电。",
+      "text": "ラジオにもレコードと同じように電力が必要です。"
+    },
+    "Radio.Texts.PowerCut": {
+      "en": "The power went out, so the radio stopped.",
+      "zh": "停电了，收音机已停止。",
+      "text": "停電したため、ラジオが止まりました。"
+    },
+    "Radio.Texts.PlayerGone": {
+      "en": "The record player is gone, so the radio stopped.",
+      "zh": "唱片机不见了，收音机已停止。",
+      "text": "レコードプレーヤーがなくなったため、ラジオが止まりました。"
+    },
+    "Radio.Texts.NotALink": {
+      "en": "That isn't a web link. Stream links start with http:// or https://.",
+      "zh": "这不是网址。电台链接以 http:// 或 https:// 开头。",
+      "text": "ウェブのリンクではありません。配信リンクは http:// か https:// で始まります。"
+    },
+    "Radio.Texts.ClipboardEmpty": {
+      "en": "There is no text to paste.",
+      "zh": "剪贴板里没有文字。",
+      "text": "貼り付けるテキストがありません。"
+    },
+    "Radio.Texts.FolderFailed": {
+      "en": "Couldn't open the music folder: {0}",
+      "zh": "无法打开音乐文件夹：{0}",
+      "text": "音楽フォルダーを開けませんでした：{0}"
+    },
+    "Radio.Texts.FavoritesUnreadable": {
+      "en": "Your favorites file couldn't be read, so stars won't be saved. See BepInEx/LogOutput.log.",
+      "zh": "无法读取收藏文件，收藏不会被保存。详见 BepInEx/LogOutput.log。",
+      "text": "お気に入りのファイルを読み込めなかったため、お気に入りは保存されません。BepInEx/LogOutput.logを確認してください。"
+    },
+    "Radio.Texts.Failed": {
+      "en": "Radio failed, see BepInEx/LogOutput.log.",
+      "zh": "收音机出错，详见 BepInEx/LogOutput.log。",
+      "text": "ラジオでエラーが起きました。BepInEx/LogOutput.logを確認してください。"
+    },
+    "Radio.Texts.StoppedBecause": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0}：{1}"
+    },
+    "Radio.Texts.Connecting": {
+      "en": "Connecting...",
+      "zh": "正在连接...",
+      "text": "接続中..."
+    },
+    "Radio.Texts.Playing": {
+      "en": "Playing",
+      "zh": "正在播放",
+      "text": "プレイ中"
+    },
+    "Radio.Texts.Buffering": {
+      "en": "Waiting for the signal...",
+      "zh": "等待信号...",
+      "text": "信号を待っています..."
+    },
+    "Radio.Texts.CannotConnect": {
+      "en": "Can't connect to this station.",
+      "zh": "无法连接这个电台。",
+      "text": "この放送局に接続できません。"
+    },
+    "Radio.Texts.NotAStream": {
+      "en": "This link isn't a radio stream.",
+      "zh": "这个链接不是电台。",
+      "text": "このリンクはラジオの配信ではありません。"
+    },
+    "Radio.Texts.Unsupported": {
+      "en": "This station sends {0}, which the radio can't play.",
+      "zh": "这个电台的格式是 {0}，收音机无法播放。",
+      "text": "この放送局の形式は{0}で、ラジオでは再生できません。"
+    },
+    "Radio.Texts.Refused": {
+      "en": "The station won't play right now ({0}).",
+      "zh": "这个电台现在无法播放（{0}）。",
+      "text": "この放送局は今は再生できません（{0}）。"
+    },
+    "Radio.Texts.NoSongs": {
+      "en": "None of the songs in the music folder could be played.",
+      "zh": "音乐文件夹里的歌都无法播放。",
+      "text": "音楽フォルダーの曲はどれも再生できませんでした。"
+    },
+    "Radio.Texts.Ended": {
+      "en": "The recording ended.",
+      "zh": "录音已播完。",
+      "text": "録音の再生が終わりました。"
+    },
+    "Radio.Texts.Away": {
+      "en": "Paused while you're away from home.",
+      "zh": "离家时暂停。",
+      "text": "外出中は一時停止します。"
+    },
+    "Radio.Texts.MyMusic": {
+      "en": "My music",
+      "zh": "我的音乐",
+      "text": "マイ音楽"
+    },
+    "Radio.Texts.Page.tabRecords": {
+      "en": "Records",
+      "zh": "唱片",
+      "text": "レコード"
+    },
+    "Radio.Texts.Page.popular": {
+      "en": "Popular",
+      "zh": "热门",
+      "text": "人気"
+    },
+    "Radio.Texts.Page.china": {
+      "en": "China",
+      "zh": "中国",
+      "text": "中国"
+    },
+    "Radio.Texts.Page.chinese": {
+      "en": "Chinese",
+      "zh": "中文",
+      "text": "中国語"
+    },
+    "Radio.Texts.Page.favorites": {
+      "en": "Favorites",
+      "zh": "收藏",
+      "text": "お気に入り"
+    },
+    "Radio.Texts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "検索"
+    },
+    "Radio.Texts.Page.searchHint": {
+      "en": "Station name",
+      "zh": "电台名称",
+      "text": "放送局名"
+    },
+    "Radio.Texts.Page.linkHint": {
+      "en": "Stream link",
+      "zh": "电台链接",
+      "text": "配信リンク"
+    },
+    "Radio.Texts.Page.paste": {
+      "en": "Paste",
+      "zh": "粘贴",
+      "text": "貼り付け"
+    },
+    "Radio.Texts.Page.play": {
+      "en": "Play",
+      "zh": "播放",
+      "text": "再生"
+    },
+    "Radio.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "停止"
+    },
+    "Radio.Texts.Page.next": {
+      "en": "Next",
+      "zh": "下一首",
+      "text": "次へ"
+    },
+    "Radio.Texts.Page.volume": {
+      "en": "Volume",
+      "zh": "音量",
+      "text": "音量"
+    },
+    "Radio.Texts.Page.off": {
+      "en": "The radio is off.",
+      "zh": "收音机已关闭。",
+      "text": "ラジオはオフです。"
+    },
+    "Radio.Texts.Page.star": {
+      "en": "Add to favorites",
+      "zh": "加入收藏",
+      "text": "お気に入りに追加"
+    },
+    "Radio.Texts.Page.unstar": {
+      "en": "Remove from favorites",
+      "zh": "取消收藏",
+      "text": "お気に入りから外す"
+    },
+    "Radio.Texts.Page.radioHere": {
+      "en": "The radio is playing on this record player.",
+      "zh": "这台唱片机正在播放收音机。",
+      "text": "このレコードプレーヤーでラジオを再生中です。"
+    },
+    "Radio.Texts.Page.elsewhere": {
+      "en": "Playing on another record player. Pick a station to play it here.",
+      "zh": "正在另一台唱片机上播放。选一个电台就能在这里播放。",
+      "text": "別のレコードプレーヤーで再生中です。放送局を選ぶと、ここで再生します。"
+    },
+    "Radio.Texts.Page.loading": {
+      "en": "Loading...",
+      "zh": "加载中...",
+      "text": "読み込み中..."
+    },
+    "Radio.Texts.Page.listFailed": {
+      "en": "Couldn't load the station list. Check your internet connection and try again.",
+      "zh": "无法加载电台列表。请检查网络后重试。",
+      "text": "放送局の一覧を読み込めませんでした。インターネット接続を確認して、もう一度お試しください。"
+    },
+    "Radio.Texts.Page.noStations": {
+      "en": "No stations found.",
+      "zh": "没有找到电台。",
+      "text": "放送局が見つかりません。"
+    },
+    "Radio.Texts.Page.typeToSearch": {
+      "en": "Type a station name and press Search.",
+      "zh": "输入电台名称后点击「搜索」。",
+      "text": "放送局名を入力して「検索」を押してください。"
+    },
+    "Radio.Texts.Page.noFavorites": {
+      "en": "Press the star next to a station to keep it here.",
+      "zh": "点击电台旁的星标，就能在这里找到它。",
+      "text": "放送局の横の星を押すと、ここに登録されます。"
+    },
+    "Radio.Texts.Page.scanning": {
+      "en": "Looking for songs...",
+      "zh": "正在查找歌曲...",
+      "text": "曲を探しています..."
+    },
+    "Radio.Texts.Page.noSongsIn": {
+      "en": "No songs in {0}. Put MP3, M4A, AAC, WMA, WAV or FLAC files there, then press Scan again.",
+      "zh": "{0} 里没有歌曲。放入 MP3、M4A、AAC、WMA、WAV 或 FLAC 文件后点击「重新查找」。",
+      "text": "{0}に曲がありません。MP3、M4A、AAC、WMA、WAV、FLACのファイルを入れてから「再スキャン」を押してください。"
+    },
+    "Radio.Texts.Page.openFolder": {
+      "en": "Open folder",
+      "zh": "打开文件夹",
+      "text": "フォルダーを開く"
+    },
+    "Radio.Texts.Page.scanAgain": {
+      "en": "Scan again",
+      "zh": "重新查找",
+      "text": "再スキャン"
+    },
+    "Radio.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": "、"
+    },
+    "Radio.Texts.PageCounts.retrying.One": {
+      "en": "Lost the signal. Trying again in {0} second.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "信号が途切れました。{0}秒後に再試行します。"
+    },
+    "Radio.Texts.PageCounts.retrying.Many": {
+      "en": "Lost the signal. Trying again in {0} seconds.",
+      "zh": "信号中断，{0} 秒后重试。",
+      "text": "信号が途切れました。{0}秒後に再試行します。",
+      "counts": {
+        "other": "信号が途切れました。{0}秒後に再試行します。"
+      }
+    },
+    "Radio.Texts.PageCounts.songsIn.One": {
+      "en": "{0} song in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{1}に{0}曲"
+    },
+    "Radio.Texts.PageCounts.songsIn.Many": {
+      "en": "{0} songs in {1}",
+      "zh": "{1} 里有 {0} 首歌",
+      "text": "{1}に{0}曲",
+      "counts": {
+        "other": "{1}に{0}曲"
+      }
+    },
+    "Radio.about.Name": {
+      "en": "Radio",
+      "zh": "收音机",
+      "text": "ラジオ"
+    },
+    "Radio.about.Description": {
+      "en": "Adds a Radio tab to the record player. Search thousands of internet radio stations from around the world, Chinese stations included, paste a stream link, or play the songs in your own music folder. The radio plays instead of the game's music, follows the music volume slider, needs power like a record, and gives the same morale as a record.",
+      "zh": "为唱片机加入「收音机」标签页。可以搜索全世界成千上万个网络电台（包括中国电台），粘贴直播链接，或播放你自己音乐文件夹里的歌曲。收音机会代替游戏音乐播放，跟随音乐音量滑块，像唱片一样需要电力，也和唱片一样提升心态。",
+      "text": "レコードプレーヤーに「ラジオ」タブを追加します。中国の放送局も含め、世界中の何千ものインターネットラジオ局を検索したり、配信リンクを貼り付けたり、自分の音楽フォルダーの曲を再生したりできます。ラジオはゲームの音楽の代わりに流れ、音楽の音量スライダーに従います。レコードと同じように電力が必要で、上がる士気もレコードと同じです。"
+    },
+    "Radio.config.Diagnostics.LogToFile": {
+      "en": "When true, what Radio does is also written to BepInEx\\radio.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，收音机模组的操作也会写入 BepInEx\\radio.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "trueなら、Radioの動作をBepInEx\\radio.logにも書き込みます。このファイルはゲームを再起動しても残ります。問題を報告するときにオンにしてください。"
+    },
+    "Radio.config.General.Volume": {
+      "en": "How loud the radio plays, from 0 to 100. 100 by default. The game's music volume turns it down on top of this. The slider on the Radio tab changes this setting too.",
+      "zh": "收音机的音量，可设为 0 到 100，默认 100。游戏的音乐音量会在此基础上再调低。「收音机」标签页上的滑块也会改这项设置。",
+      "text": "ラジオの音量です。0から100まで。デフォルトは100です。ゲームの音楽の音量に応じて、ここからさらに小さくなります。「ラジオ」タブのスライダーを動かしても、この設定が変わります。"
+    },
+    "Radio.config.General.PlayWhileExploring": {
+      "en": "When true, the radio keeps playing when you go out to explore. When false, it stops when you leave home and comes back on when you get home.",
+      "zh": "设为 true 时，出门探索时收音机继续播放。设为 false 时，离家时收音机停止，回家后自动重新播放。",
+      "text": "trueなら、探索に出かけてもラジオが流れ続けます。falseなら、家を出ると止まり、帰宅するとまた流れます。"
+    },
+    "Radio.config.General.MusicFolder": {
+      "en": "The folder the My music tab plays songs from, subfolders included. Leave it empty to use BepInEx\\Radio Music, which is made the first time you open My music. It plays mp3, m4a, aac, wma, wav, flac and mp4 files, up to 5000 songs.",
+      "zh": "「我的音乐」标签页播放歌曲的文件夹，包括其中的子文件夹。留空则使用 BepInEx\\Radio Music，第一次打开「我的音乐」时会自动创建。支持 mp3、m4a、aac、wma、wav、flac 和 mp4 文件，最多 5000 首。",
+      "text": "「マイ音楽」タブで再生する曲のフォルダーです。サブフォルダーも含みます。空にするとBepInEx\\Radio Musicを使います。このフォルダーは「マイ音楽」を初めて開いたときに作られます。mp3、m4a、aac、wma、wav、flac、mp4のファイルを5000曲まで再生できます。"
+    },
+    "Radio.config.General.ResumeOnLoad": {
+      "en": "When true, loading a save plays the station or song that was playing when you last left that save, on the same record player. When false, the radio and its record player stay off after a load.",
+      "zh": "设为 true 时，载入存档后会在同一台唱片机上接着播放上次离开该存档时正在播放的电台或歌曲。设为 false 时，载入存档后收音机和它用的那台唱片机都保持关闭。",
+      "text": "trueなら、セーブデータを読み込むと、前回そのセーブデータを終えたときに流れていた放送局や曲を同じレコードプレーヤーで再生します。falseなら、読み込んだ後もラジオとそのレコードプレーヤーはオフのままです。"
+    },
+    "Radio.config.Interface.UiScale": {
+      "en": "How big Radio's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Radio 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Radioのウィンドウ、パネル、メッセージの大きさ（パーセント）です。75から200まで。0にするとExiled's ToolkitのUiScale設定を使います。"
+    },
+    "Radio.config.Morale.GiveMorale": {
+      "en": "When true, listening to the radio at home gives morale the way a record does. A song from your music folder gives it when it plays to the end, and a station gives it after StreamMoraleMinutes of listening. Records only give morale once a day, and the radio counts toward that same once a day.",
+      "zh": "设为 true 时，在家听收音机会像听唱片一样提升心态。音乐文件夹里的歌完整播放后提升，电台在收听 StreamMoraleMinutes 分钟后提升。唱片每天只提升一次心态，收音机和唱片共用这一次。",
+      "text": "trueなら、家でラジオを聴くとレコードと同じように士気が上がります。音楽フォルダーの曲は最後まで再生されたとき、放送局はStreamMoraleMinutesの分数だけ聴いたときに上がります。レコードで士気が上がるのは1日1回だけで、ラジオもその1回に含まれます。"
+    },
+    "Radio.config.Morale.StreamMoraleMinutes": {
+      "en": "How many minutes you listen to a station before it gives the morale of one record played to the end. You can set it from 1 to 60. 3 by default.",
+      "zh": "收听电台多少分钟后，提升相当于完整播放一张唱片的心态。可设为 1 到 60，默认 3。",
+      "text": "放送局を何分聴くと、レコード1枚を最後まで再生したのと同じだけ士気が上がるかを決めます。1から60まで設定できます。デフォルトは3です。"
+    }
+  }
+}
