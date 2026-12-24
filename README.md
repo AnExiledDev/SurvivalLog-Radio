@@ -68,7 +68,7 @@ See [CONFIG.md](CONFIG.md) for every setting.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.1.2 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
+Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.1.5 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
 
 When a station stops for good, the log has a line with its name, `stopped:` and the reason. `Couldn't load the station list` means Radio Browser couldn't be reached. `The radio can't play into the game's music` means the sound couldn't be set up, and the radio stays off.
 

@@ -68,7 +68,7 @@
     "Radio.Texts.Playing": {
       "en": "Playing",
       "zh": "正在播放",
-      "text": "プレイ中"
+      "text": "再生中"
     },
     "Radio.Texts.Buffering": {
       "en": "Waiting for the signal...",
