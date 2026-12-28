@@ -15,7 +15,7 @@ Description (Steam BBCode):
 [*]Windows 10 or 11. On an N edition of Windows, install Microsoft's Media Feature Pack first.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Radio adds a Radio tab to the record player's music screen. Pick from thousands of internet radio stations from around the world, Chinese stations included, paste a stream link, or play the songs in your own music folder. It plays through the record player instead of the game's music.
@@ -54,7 +54,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\radio.log. If a station won't p
 [*]需要 Windows 10 或 11。如果你用的是 Windows N 版，请先安装微软的 Media Feature Pack（媒体功能包）。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全世界成千上万个网络电台里挑选，中国电台也有；也可以粘贴电台链接，或播放你自己音乐文件夹里的歌。收音机通过唱片机播放，代替游戏音乐。

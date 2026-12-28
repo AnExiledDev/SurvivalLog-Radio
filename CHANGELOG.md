@@ -7,7 +7,7 @@
 - New Previous button for the songs in your music folder.
 - Favorites and My music have a box that finds a station or song as you type.
 - If a station list won't load, there's a Try again button.
-- Made for Survival Log 1.2.25264. Needs Exiled's Toolkit 0.51.0 or newer.
+- Made for Survival Log 1.3.25706. Needs Exiled's Toolkit 0.51.0 or newer.
 
 ## 0.1.5
 
