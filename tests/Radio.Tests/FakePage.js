@@ -184,6 +184,8 @@ var FakeElement = class {
 
   getAttribute(name) { return this.hasAttribute(name) ? this.attrs[name] : null; }
 
+  removeAttribute(name) { delete this.attrs[name]; }
+
   setAttribute(name, value) { this.attrs[name] = String(value); }
 
   addEventListener(type, listener) {
@@ -398,7 +400,7 @@ var MUSIC_SRC = 'https://game.local/UI/MusicPanel/MusicPanel.html';
 
 // The game's record player screen, as far as page.js reaches into it: the panel with its title, and the record list
 // Vue draws (one .row per record, .is-playing on the one playing). The game makes a new page every time the screen
-// opens. With hasObserver, the page's window has an IntersectionObserver, as the game's Chromium does.
+// opens. With hasObserver there is an IntersectionObserver, which the web view has too.
 function openMusic(hasObserver) {
   var frame = document.body.appendChild(new FakeElement('iframe'));
   var doc = new FakeDocument(MUSIC_SRC);
@@ -410,7 +412,9 @@ function openMusic(hasObserver) {
     + '<div class="list"><div class="row"><span class="no">01</span><span class="name">Morning Rain</span></div>'
     + '<div class="row is-playing"><span class="no">02</span><span class="name">Old Road</span></div></div>'
     + '</div></div></div></div>';
-  frame.contentWindow = hasObserver ? { IntersectionObserver: FakeObserver } : {};
+  frame.contentWindow = {};
+
+  if (hasObserver) window.IntersectionObserver = FakeObserver;
 
   return frame;
 }
@@ -428,15 +432,20 @@ function musicPage() {
   return musicFrame().contentDocument;
 }
 
-// The text a node shows, every descendant included.
+// The text a node shows, every descendant that isn't hidden included.
 function shown(selector) {
   var node = musicPage().querySelector(selector);
 
-  return node ? node.textContent : '';
+  return node ? shownText(node) : '';
+}
+
+// A node's text without the parts page.js hides.
+function shownText(node) {
+  return node.style.display === 'none' ? '' : node.text + node.children.map(shownText).join('');
 }
 
 // Whether the screen shows a node: it and every parent up to the page are drawn. The page's own CSS is not run here,
-// so this reads the classes page.js switches: the Radio view shows on a panel with slr-on, and the record list does not.
+// so this reads the classes and the display page.js switches: the Radio view shows on a panel with slr-on, and the record list does not.
 function isShown(selector) {
   var node = musicPage().querySelector(selector);
 
@@ -448,7 +457,8 @@ function isShown(selector) {
   for (var at = node; at; at = at.parentElement) {
     if (at.classList.contains('slr-view') && !isRadio) return false;
     if ((at.classList.contains('list') || at.classList.contains('empty')) && at.parentElement === panel && isRadio) return false;
-    if ((at.classList.contains('slr-bar') || at.classList.contains('slr-here')) && !at.classList.contains('on')) return false;
+    if (at.classList.contains('slr-here') && !at.classList.contains('on')) return false;
+    if (at.style.display === 'none') return false;
   }
 
   return true;
@@ -523,6 +533,8 @@ var FakeObserver = class {
   }
 
   observe(target) { this.targets.push(target); }
+
+  unobserve(target) { this.targets = this.targets.filter(function (each) { return each !== target; }); }
 
   disconnect() { this.targets = []; }
 };

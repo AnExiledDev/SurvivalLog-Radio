@@ -1,7 +1,7 @@
 // Radio's web half. Runs in Root.html, the document every game page iframe sits in. Adds a Radio tab to the game's
-// record player screen (UI/MusicPanel/MusicPanel.html): station lists, a search box, the music folder, a link box and
-// a now playing bar. Talks to the plugin through Exiled's Toolkit's page API (etk.send("slmod|radio|", "<verb>")) and
-// is driven by window.__slradio.
+// record player screen (UI/MusicPanel/MusicPanel.html): a now playing bar, station lists, a search box, the music folder
+// and a link box, drawn with the Toolkit's shared look (window.ExiledLook). Talks to the plugin through Exiled's
+// Toolkit's page API (etk.send("slmod|radio|", "<verb>")) and is driven by window.__slradio.
 (function () {
   if (window.__slradio) return;
 
@@ -19,15 +19,21 @@
   var ROW_STEP = 60;
   // A slider drag sends the volume at most this often; the last value always goes when it is let go.
   var VOLUME_MS = 100;
+  // The game's record player, as seen from the record player screen's own page.
+  var PLAYER_ICON = '../../Res/Furniture/UI_Item_Icon_changpianji.png';
+  var FIND_SVG = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg>';
   var STAR_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg>';
 
+  // The shared look. It travels ahead of this script.
+  var look = window.ExiledLook;
   // What the plugin last sent: the now playing bar, the list on screen and the starred station ids.
   var now = null;
   var list = null;
   var stars = {};
-  // The player's side: Records or Radio, the list tab, the text in the two boxes, and how many rows to draw. Kept
+  var starCount = 0;
+  // The player's side: Records or Radio, the list tab, the text in the boxes, and how many rows to draw. Kept
   // while the game is running, so the screen opens the way it was left.
-  var ui = { isRadio: false, tab: null, query: '', link: '', linkVersion: 0, limit: ROW_STEP };
+  var ui = { isRadio: false, tab: null, query: '', filter: '', link: '', linkVersion: 0, filterVersion: 0, limit: ROW_STEP };
   // Bumped whenever what the screen shows may have changed. A page drawn at this version is left alone.
   var version = 0;
   var lastWords = null;
@@ -71,12 +77,6 @@
     send('diag|' + text);
   }
 
-  function esc(text) {
-    return String(text == null ? '' : text).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
-
   // Free text goes URI-encoded, so it never holds the plugin's separator.
   function enc(text) {
     return encodeURIComponent(String(text));
@@ -90,24 +90,6 @@
 
   function toggle(node, name, isOn) {
     if (node.classList.contains(name) !== isOn) node.classList.toggle(name, isOn);
-  }
-
-  function setText(node, text) {
-    if (node.textContent !== text) node.textContent = text;
-  }
-
-  // Only a changed drawing touches the page, so the hover under the mouse stays put.
-  function setHtml(node, html) {
-    if (node.__slrHtml === html) return;
-
-    node.__slrHtml = html;
-    node.innerHTML = html;
-  }
-
-  // A clickable part. The record player screen takes every click while it is open, so data-interactive only matters
-  // if the game ever moves it to the pages that pass clicks through.
-  function act(name, arg, extra) {
-    return ' class="' + (extra || '') + '" data-interactive data-act="' + name + '"' + (arg != null ? ' data-arg="' + esc(arg) + '"' : '');
   }
 
   // ---------- API ----------
@@ -135,6 +117,7 @@
   function setFavorites(ids) {
     stars = {};
     (ids || []).forEach(function (id) { stars[id] = true; });
+    starCount = Object.keys(stars).length;
     changed();
   }
 
@@ -175,7 +158,7 @@
   }
 
   function pageOf(doc, frame) {
-    return doc.__slrPage || (doc.__slrPage = { doc: doc, frame: frame, win: frame.contentWindow, parts: null, drawn: -1, isNew: true, isShown: false, words: null, link: -1, observer: null, marker: null, listKey: null });
+    return doc.__slrPage || (doc.__slrPage = { doc: doc, frame: frame, win: frame.contentWindow, parts: null, drawn: -1, isNew: true, isShown: false, words: null, link: -1, filter: -1, grow: null, listKey: null });
   }
 
   function draw(p) {
@@ -222,43 +205,140 @@
     var head = panel ? panel.querySelector('.head') : null;
 
     p.parts = null;
+    p.hasMore = false;
     p.drawn = -1;
     p.words = null;
     p.link = -1;
+    p.filter = -1;
     p.listKey = null;
-    forgetObserver(p);
+    if (p.grow) p.grow.stop();
+    p.grow = null;
 
     if (!panel || !head || !panel.parentNode) return null;
 
     doc.querySelectorAll('.' + OURS).forEach(function (node) { node.remove(); });
+    look.dress(doc);
     etk.addStyle(doc, STYLE_ID, PAGE_CSS);
     panel.classList.add('slr-panel');
+    panel.parentNode.classList.add('slr-wrap');
 
-    var switcher = doc.createElement('div');
+    var el = function (tag, className, text) { return look.el(doc, tag, className, text); };
+    // A button, or a clickable row. The record player screen takes every click while it is open, so data-interactive
+    // only matters if the game ever moves it to the pages that pass clicks through.
+    var button = function (className, name, arg, word) {
+      var node = el('button', className);
 
-    switcher.className = 'slr-switch ' + OURS;
-    switcher.innerHTML = '<div class="slr-modes">'
-      + '<button' + act('mode', 'records', 'slr-mode') + ' data-word="tabRecords"></button>'
-      + '<button' + act('mode', 'radio', 'slr-mode') + ' data-word="tabRadio"></button></div>'
-      + '<div class="slr-here"></div>';
+      node.setAttribute('data-interactive', '');
+      node.setAttribute('data-act', name);
+
+      if (arg != null) node.setAttribute('data-arg', arg);
+
+      if (word) labels.push([node, word]);
+
+      return node;
+    };
+    var box = function (className, hint, max) {
+      var node = el('input', className);
+
+      node.type = 'text';
+      node.maxLength = max;
+      node.setAttribute('data-interactive', '');
+      hints.push([node, hint]);
+
+      return node;
+    };
+    var find = function (className, input) {
+      var node = el('div', 'ex-find ' + className);
+
+      node.innerHTML = FIND_SVG;
+      node.appendChild(input);
+
+      return node;
+    };
+    var add = function (parent, nodes) {
+      nodes.forEach(function (node) { parent.appendChild(node); });
+
+      return parent;
+    };
+    var labels = [];
+    var hints = [];
+
+    var switcher = el('div', 'slr-switch ex-ui ' + OURS);
+    var modes = [button('ex-tab slr-mode', 'mode', 'records', 'tabRecords'), button('ex-tab slr-mode', 'mode', 'radio', 'tabRadio')];
+    var here = el('div', 'slr-here');
+
+    add(switcher, [add(el('div', 'ex-tabs slr-modes'), modes), here]);
     switcher.addEventListener('click', onClick);
     panel.insertBefore(switcher, head.nextSibling);
 
-    var view = doc.createElement('div');
+    var parts = {
+      panel: panel,
+      switcher: switcher,
+      modes: modes,
+      here: here,
+      view: el('div', 'slr-view ex-ui ' + OURS),
+      name: el('div', 'slr-nm'),
+      title: el('div', 'slr-line'),
+      status: el('div', 'slr-line'),
+      elsewhere: el('div', 'slr-line'),
+      star: starButton(button('slr-star', 'fav')),
+      previous: button('ex-btn', 'previous', null, 'previous'),
+      next: button('ex-btn', 'next', null, 'next'),
+      stop: button('ex-btn', 'stop', null, 'stop'),
+      slider: el('input', 'slr-slider'),
+      volume: el('b', 'slr-vn'),
+      tabs: el('div', 'ex-chips slr-tabs'),
+      query: box('slr-query', 'searchHint', 200),
+      filter: box('slr-filter', 'searchHint', 200),
+      again: button('ex-btn slr-again', 'again', null, 'tryAgain'),
+      noteText: el('span', ''),
+      note: el('div', 'slr-note'),
+      list: el('div', 'ex-scroll slr-list'),
+      link: box('ex-in slr-url', 'linkHint', 2048),
+      labels: labels,
+      hints: hints
+    };
+    var view = parts.view;
+    var plate = el('div', 'ex-plate slr-plate');
+    var volumeWord = el('span', '');
 
-    view.className = 'slr-view ' + OURS;
-    view.innerHTML = '<div class="slr-now"></div>'
-      + '<div class="slr-vol"><span data-word="volume"></span><input type="range" min="0" max="100" step="1" class="slr-slider" data-interactive><span class="slr-vn"></span></div>'
-      + '<div class="slr-tabs"></div>'
-      + '<div class="slr-bar slr-find"><input type="text" class="slr-input slr-query" maxlength="200" data-hint="searchHint" data-interactive>'
-      + '<button' + act('search', null, 'slr-btn go') + ' data-word="search"></button></div>'
-      + '<div class="slr-bar slr-folder"><button' + act('folder', null, 'slr-btn') + ' data-word="openFolder"></button>'
-      + '<button' + act('scan', null, 'slr-btn') + ' data-word="scanAgain"></button></div>'
-      + '<div class="slr-note"></div>'
-      + '<div class="slr-list"></div>'
-      + '<div class="slr-link"><input type="text" class="slr-input slr-url" maxlength="2048" data-hint="linkHint" data-interactive>'
-      + '<button' + act('paste', null, 'slr-btn') + ' data-word="paste"></button>'
-      + '<button' + act('url', null, 'slr-btn go') + ' data-word="play"></button></div>';
+    labels.push([volumeWord, 'volume']);
+    look.img(plate.appendChild(el('img')), PLAYER_ICON);
+    parts.slider.type = 'range';
+    parts.slider.setAttribute('min', '0');
+    parts.slider.setAttribute('max', '100');
+    parts.slider.setAttribute('step', '1');
+    parts.slider.setAttribute('data-interactive', '');
+    parts.chips = LISTS.map(function (name) {
+      var chip = button('ex-chip', 'tab', name);
+
+      chip.__slrWord = chip.appendChild(el('span', ''));
+      chip.__slrCount = name === 'favorites' ? chip.appendChild(el('b', '')) : null;
+
+      return chip;
+    });
+    parts.now = add(el('div', 'slr-now'), [
+      plate,
+      add(el('div', 'slr-np'), [parts.name, parts.title, parts.status, parts.elsewhere]),
+      add(el('div', 'slr-ctl'), [
+        add(el('div', 'slr-btns'), [parts.star, parts.previous, parts.next, parts.stop]),
+        add(el('div', 'slr-vol'), [volumeWord, parts.slider, parts.volume])
+      ])
+    ]);
+    parts.find = add(el('div', 'slr-bar slr-find'), [find('slr-box', parts.query), button('ex-btn on slr-go', 'search', null, 'search')]);
+    parts.folder = add(el('div', 'slr-bar slr-folder'), [button('ex-btn', 'folder', null, 'openFolder'), button('ex-btn', 'scan', null, 'scanAgain')]);
+    parts.filterBox = find('slr-box slr-filterbox', parts.filter);
+    parts.tools = add(el('div', 'slr-tools'), [parts.filterBox, parts.folder]);
+    add(parts.note, [parts.noteText, parts.again]);
+    add(view, [
+      parts.now,
+      add(parts.tabs, parts.chips),
+      parts.find,
+      parts.tools,
+      parts.note,
+      parts.list,
+      add(el('div', 'slr-link'), [parts.link, button('ex-btn', 'paste', null, 'paste'), button('ex-btn on slr-go', 'url', null, 'play')])
+    ]);
     view.addEventListener('click', onClick);
     view.addEventListener('keydown', onKey);
     view.addEventListener('input', onInput);
@@ -268,25 +348,8 @@
     view.addEventListener('focusout', function (e) { onFocus(e, false); });
     panel.appendChild(view);
 
-    p.parts = parts = {
-      panel: panel,
-      switcher: switcher,
-      modes: switcher.querySelectorAll('.slr-mode'),
-      here: switcher.querySelector('.slr-here'),
-      view: view,
-      now: view.querySelector('.slr-now'),
-      slider: view.querySelector('.slr-slider'),
-      volume: view.querySelector('.slr-vn'),
-      tabs: view.querySelector('.slr-tabs'),
-      find: view.querySelector('.slr-find'),
-      query: view.querySelector('.slr-query'),
-      folder: view.querySelector('.slr-folder'),
-      note: view.querySelector('.slr-note'),
-      list: view.querySelector('.slr-list'),
-      link: view.querySelector('.slr-url'),
-      labels: toArray(switcher.querySelectorAll('[data-word]')).concat(toArray(view.querySelectorAll('[data-word]'))),
-      hints: toArray(view.querySelectorAll('[data-hint]'))
-    };
+    p.parts = parts;
+    p.grow = look.grow(parts.list, function () { onNearEnd(p); });
     parts.query.value = ui.query;
     // Drawn at the player's UI size (Exiled's Toolkit), the game's half of the screen with it.
     etk.size(panel.parentNode, { mod: UI_SIZE_NAME });
@@ -294,8 +357,10 @@
     return parts;
   }
 
-  function toArray(nodes) {
-    return Array.prototype.slice.call(nodes);
+  function starButton(node) {
+    node.innerHTML = STAR_SVG;
+
+    return node;
   }
 
   function drawSwitch(p) {
@@ -303,47 +368,53 @@
 
     if (p.words !== lastWords) {
       p.words = lastWords;
-      parts.labels.forEach(function (node) { setText(node, say(node.getAttribute('data-word'))); });
-      parts.hints.forEach(function (node) { node.placeholder = say(node.getAttribute('data-hint')); });
+      parts.labels.forEach(function (one) { look.text(one[0], say(one[1])); });
+      parts.hints.forEach(function (one) { look.attr(one[0], 'placeholder', say(one[1])); });
+      parts.chips.forEach(function (chip, i) { look.text(chip.__slrWord, say(LISTS[i])); });
     }
 
-    toArray(parts.modes).forEach(function (node) { toggle(node, 'on', (node.getAttribute('data-arg') === 'radio') === ui.isRadio); });
+    parts.modes.forEach(function (node, i) { toggle(node, 'on', (i === 1) === ui.isRadio); });
 
     var isHere = !!(now && now.on && now.here);
 
-    setText(parts.here, isHere ? say('radioHere') : '');
+    look.text(parts.here, isHere ? say('radioHere') : '');
     toggle(parts.here, 'on', isHere && !ui.isRadio);
   }
 
   function drawRadio(p) {
     var parts = p.parts;
     var tab = ui.tab;
+    var isListed = !!(list && tab && list.tab === tab);
+    var isLoading = isListed && list.loading === true;
+    var all = isListed && !isLoading ? list.rows || [] : [];
+    // The player's own lists are all here, so the box above them filters as they type.
+    var isOwn = tab === 'favorites' || tab === 'music';
+    var rows = isOwn ? matching(all) : numbered(all);
+    var listKey = tab + '|' + (isListed ? list.query : '') + '|' + (isOwn ? ui.filter : '');
 
-    setHtml(parts.now, nowHtml());
-    toggle(parts.now, 'on', !!(now && now.on));
-
-    var volume = now ? now.volume : null;
-
-    // The plugin's volume shows on the slider, except while the player is moving it.
-    if (volume != null && !parts.slider.__slrHeld && !volumeTimer) {
-      if (String(parts.slider.value) !== String(volume)) parts.slider.value = String(volume);
-
-      setText(parts.volume, String(volume));
-    }
+    drawNow(parts);
 
     if (p.link !== ui.linkVersion) {
       p.link = ui.linkVersion;
       parts.link.value = ui.link;
     }
 
-    setHtml(parts.tabs, LISTS.map(function (name) {
-      return '<button' + act('tab', name, 'slr-tab' + (name === tab ? ' on' : '')) + '>' + esc(say(name)) + '</button>';
-    }).join(''));
-    toggle(parts.find, 'on', tab === 'search');
-    toggle(parts.folder, 'on', tab === 'music');
+    if (p.filter !== ui.filterVersion) {
+      p.filter = ui.filterVersion;
+      parts.filter.value = ui.filter;
+    }
 
-    var isListed = !!(list && tab && list.tab === tab);
-    var listKey = tab + '|' + (isListed ? list.query : '');
+    parts.chips.forEach(function (chip, i) {
+      toggle(chip, 'on', LISTS[i] === tab);
+
+      if (chip.__slrCount) look.text(chip.__slrCount, starCount || '');
+    });
+    look.show(parts.find, tab === 'search');
+    look.show(parts.folder, tab === 'music');
+    look.show(parts.filterBox, isOwn && all.length > 0);
+    look.show(parts.tools, tab === 'music' || isOwn && all.length > 0);
+
+    if (isOwn) look.attr(parts.filter, 'placeholder', say(tab === 'music' ? 'songHint' : 'searchHint'));
 
     // A new list starts at its top.
     if (p.listKey !== listKey) {
@@ -351,8 +422,14 @@
       parts.list.scrollTop = 0;
     }
 
-    setText(parts.note, noteOf(tab, isListed));
-    drawRows(p, isListed && !list.loading ? list.rows || [] : []);
+    var note = all.length && !rows.length ? say('noMatch') : noteOf(tab, isListed);
+
+    look.text(parts.noteText, note);
+    look.show(parts.note, note !== '');
+    look.show(parts.again, isListed && list.note === 'listFailed');
+    toggle(parts.note, 'big', !rows.length);
+    look.show(parts.list, rows.length > 0);
+    drawRows(p, rows);
   }
 
   function noteOf(tab, isListed) {
@@ -361,141 +438,134 @@
     return list.note ? say(list.note, list.noteArg, list.folder) : '';
   }
 
-  function nowHtml() {
+  function drawNow(parts) {
     var n = now || { on: false, here: false, name: '', title: '', status: '', arg: '', tone: '', canNext: false };
-    var lines = '<div class="slr-nm">' + esc(n.on ? n.name : say('off')) + '</div>';
+    var isStation = n.on && n.kind === 'station';
+    var isStarred = stars[n.id] === true;
 
-    if (n.on && n.title) lines += '<div class="slr-line">' + esc(n.title) + '</div>';
-    if (n.status) lines += '<div class="slr-line ' + esc(n.tone || '') + '">' + esc(say(n.status, n.arg)) + '</div>';
-    if (n.on && !n.here) lines += '<div class="slr-line">' + esc(say('elsewhere')) + '</div>';
+    toggle(parts.now, 'on', n.on);
+    look.text(parts.name, n.on ? n.name : say('off'));
+    line(parts.title, n.on ? n.title : '', '');
+    line(parts.status, n.status ? say(n.status, n.arg) : '', n.tone);
+    line(parts.elsewhere, n.on && !n.here ? say('elsewhere') : '', '');
+    drawStar(parts.star, isStation ? n.id : null, isStarred);
+    action(parts.previous, 'previous', n.on && n.canNext);
+    action(parts.next, 'next', n.on && n.canNext);
+    action(parts.stop, 'stop', n.on);
 
-    var buttons = '';
+    var volume = now ? now.volume : null;
 
-    if (n.on && n.canNext) buttons += '<button' + act('next', null, 'slr-btn') + '>' + esc(say('next')) + '</button>';
-    if (n.on) buttons += '<button' + act('stop', null, 'slr-btn') + '>' + esc(say('stop')) + '</button>';
+    // The plugin's volume shows on the slider, except while the player is moving it.
+    if (volume != null && !parts.slider.__slrHeld && !volumeTimer) {
+      if (String(parts.slider.value) !== String(volume)) parts.slider.value = String(volume);
+      if (parts.volume.textContent !== String(volume)) parts.volume.textContent = String(volume);
+    }
+  }
 
-    return '<div class="slr-np">' + lines + '</div>' + buttons;
+  function line(node, text, tone) {
+    look.text(node, text);
+    look.show(node, text !== '');
+    look.cls(node, 'slr-line' + (tone ? ' ' + tone : ''));
+  }
+
+  // A button that comes and goes. A hidden one loses its action, so nothing can press it.
+  function action(node, name, isShown) {
+    look.show(node, isShown);
+    look.attr(node, 'data-act', isShown ? name : null);
+  }
+
+  function drawStar(node, id, isStarred) {
+    action(node, 'fav', id != null);
+    look.attr(node, 'data-arg', id);
+    look.cls(node, 'slr-star' + (isStarred ? ' on' : ''));
+    look.attr(node, 'aria-label', say(isStarred ? 'unstar' : 'star'));
   }
 
   // ---------- the list ----------
 
-  function playingTag() {
-    return '<span class="playing-tag"><span class="bars"><i></i><i></i><i></i></span>' + esc(say('playingTag')) + '</span>';
-  }
-
   // A station row is {id, name, meta}, meta being the parts of the line under the name; a song row is its file name.
-  function rowHtml(row, index) {
-    var isOn = !!(now && now.on);
-
-    if (typeof row === 'string') {
-      var isSong = isOn && now.kind === 'folder' && now.song === index;
-
-      return '<div' + act('file', index, 'slr-row' + (isSong ? ' is-playing' : '')) + '><span class="no">' + pad(index + 1) + '</span>'
-        + '<span class="slr-rn"><b>' + esc(row) + '</b></span>' + (isSong ? playingTag() : '') + '</div>';
-    }
-
-    var isPlaying = isOn && now.kind === 'station' && now.id === row.id;
-    var isStarred = stars[row.id] === true;
-    var meta = (row.meta || []).join(say('listComma'));
-
-    return '<div' + act('play', row.id, 'slr-row' + (isPlaying ? ' is-playing' : '')) + '>'
-      + '<span class="slr-rn"><b>' + esc(row.name) + '</b>' + (meta ? '<i>' + esc(meta) + '</i>' : '') + '</span>'
-      + (isPlaying ? playingTag() : '')
-      + '<button' + act('fav', row.id, 'slr-star' + (isStarred ? ' on' : '')) + ' title="' + esc(say(isStarred ? 'unstar' : 'star')) + '">' + STAR_SVG + '</button></div>';
+  // Each goes with its place in the plugin's list, which is what a song is played by.
+  function numbered(rows) {
+    return rows.map(function (row, i) { return { row: row, at: i }; });
   }
 
-  // The first rows, then more each time the end of the list scrolls near. A page with no IntersectionObserver gets
-  // every row at once.
+  function matching(rows) {
+    var words = ui.filter.trim().toLowerCase().split(/\s+/);
+    var found = numbered(rows);
+
+    if (!words[0]) return found;
+
+    return found.filter(function (one) {
+      var text = (typeof one.row === 'string' ? one.row : one.row.name + ' ' + (one.row.meta || []).join(' ')).toLowerCase();
+
+      return words.every(function (word) { return text.indexOf(word) >= 0; });
+    });
+  }
+
+  function keyOf(one) {
+    return typeof one.row === 'string' ? 'song ' + one.at : one.row.id;
+  }
+
+  // The first rows, then more each time the end of the list scrolls near.
   function drawRows(p, rows) {
     var parts = p.parts;
-    var Observer = p.win ? p.win.IntersectionObserver : null;
-    var count = Observer ? Math.min(rows.length, ui.limit) : rows.length;
-    var html = [];
+    // With no way to see the end of the list come near, all of it is drawn.
+    var count = window.IntersectionObserver ? Math.min(rows.length, ui.limit) : rows.length;
 
-    for (var i = 0; i < count; i++) html.push(rowHtml(rows[i], i));
+    p.hasMore = count < rows.length;
+    look.list(parts.list, rows.slice(0, count), keyOf, function (one) { return makeRow(p.doc, one); }, drawRow);
 
-    var hasMore = count < rows.length;
-
-    if (hasMore) html.push('<div class="slr-more"></div>');
-
-    setRows(p.doc, parts.list, html);
-
-    if (!hasMore) {
-      forgetObserver(p);
-
-      return;
-    }
-
-    watchEnd(p, Observer, parts.list.lastElementChild);
+    if (p.hasMore) p.grow.again();
   }
 
-  // The marker after the last row drawn. Once it comes within a few rows of sight, more rows are drawn.
-  function watchEnd(p, Observer, marker) {
-    if (marker === p.marker) return;
+  function makeRow(doc, one) {
+    var isSong = typeof one.row === 'string';
+    var node = look.el(doc, 'div', 'ex-row act slr-row');
+    var two = look.el(doc, 'div', 'ex-two');
 
-    if (p.observer) p.observer.disconnect();
-    else p.observer = new Observer(onNearEnd, { root: p.parts.list, rootMargin: '0px 0px 300px 0px' });
+    node.setAttribute('data-interactive', '');
+    node.setAttribute('data-act', isSong ? 'file' : 'play');
+    node.setAttribute('data-arg', isSong ? one.at : one.row.id);
 
-    p.observer.observe(marker);
-    p.marker = marker;
-  }
+    if (isSong) node.appendChild(look.el(doc, 'span', 'slr-no', pad(one.at + 1)));
 
-  function onNearEnd(entries) {
-    for (var i = 0; i < entries.length; i++) {
-      if (entries[i].isIntersecting) {
-        ui.limit += ROW_STEP;
-        changed();
+    node.__slrName = two.appendChild(look.el(doc, 'span', 'slr-rn'));
 
-        return;
-      }
-    }
-  }
+    if (!isSong) node.__slrMeta = two.appendChild(look.el(doc, 'small', ''));
 
-  function forgetObserver(p) {
-    if (p.observer) p.observer.disconnect();
+    node.appendChild(two);
+    node.__slrTag = node.appendChild(look.el(doc, 'span', 'slr-tag'));
 
-    p.observer = null;
-    p.marker = null;
-  }
-
-  // The list drawn row by row: a row whose drawing did not change keeps its node, so a star or a new song playing
-  // replaces only the rows it touches.
-  function setRows(doc, view, rows) {
-    var old = view.__slrRows || Object.create(null);
-    var kept = Object.create(null);
-    var nodes = [];
-
-    for (var i = 0; i < rows.length; i++) {
-      var spare = old[rows[i]];
-      var node = spare && spare.length ? spare.pop() : rowNode(doc, rows[i]);
-
-      (kept[rows[i]] || (kept[rows[i]] = [])).push(node);
-      nodes.push(node);
+    if (!isSong) {
+      node.__slrStar = starButton(look.el(doc, 'button', 'slr-star'));
+      node.__slrStar.setAttribute('data-interactive', '');
+      node.appendChild(node.__slrStar);
     }
 
-    view.__slrRows = kept;
-
-    var at = view.firstChild;
-
-    for (i = 0; i < nodes.length; i++) {
-      if (nodes[i] === at) at = at.nextSibling;
-      else view.insertBefore(nodes[i], at);
-    }
-
-    while (at) {
-      var next = at.nextSibling;
-
-      view.removeChild(at);
-      at = next;
-    }
+    return node;
   }
 
-  function rowNode(doc, html) {
-    var holder = doc.createElement('div');
+  function drawRow(node, one) {
+    var isOn = !!(now && now.on);
+    var row = one.row;
+    var isSong = typeof row === 'string';
+    var isPlaying = isOn && (isSong ? now.kind === 'folder' && now.song === one.at : now.kind === 'station' && now.id === row.id);
 
-    holder.innerHTML = html;
+    look.cls(node, 'ex-row act slr-row' + (isPlaying ? ' is-playing' : ''));
+    look.text(node.__slrName, isSong ? row : row.name);
+    look.text(node.__slrTag, isPlaying ? say('playingTag') : '');
 
-    return holder.firstChild;
+    if (isSong) return;
+
+    look.text(node.__slrMeta, (row.meta || []).join(say('listComma')));
+    drawStar(node.__slrStar, row.id, stars[row.id] === true);
+  }
+
+  function onNearEnd(p) {
+    if (!p.hasMore) return;
+
+    ui.limit += ROW_STEP;
+    changed();
   }
 
   // ---------- the player's input ----------
@@ -515,11 +585,13 @@
       case 'play': send('play|' + enc(arg)); break;
       case 'fav': send('fav|' + enc(arg) + '|' + (stars[arg] === true ? '0' : '1')); break;
       case 'file': send('file|' + arg); break;
+      case 'previous': send('previous'); break;
       case 'next': send('next'); break;
       case 'stop': send('stop'); break;
       case 'search': search(); break;
       case 'folder': send('folder'); break;
       case 'scan': send('scan'); break;
+      case 'again': reload(); break;
       case 'paste': send('paste'); break;
       case 'url': playLink(); break;
       default: break;
@@ -540,12 +612,26 @@
   function openTab(tab) {
     if (LISTS.indexOf(tab) < 0) return;
 
+    if (ui.tab !== tab) clearFilter();
+
     ui.tab = tab;
     ui.limit = ROW_STEP;
 
     if (tab !== 'search') send('browse|' + tab);
 
     changed();
+  }
+
+  // Each list starts with an empty filter.
+  function clearFilter() {
+    ui.filter = '';
+    ui.filterVersion++;
+  }
+
+  // The list that would not load, asked for again.
+  function reload() {
+    if (list.tab === 'search') send('search|' + enc(list.query));
+    else send('browse|' + list.tab);
   }
 
   function search() {
@@ -570,9 +656,14 @@
     var target = e.target;
 
     if (isBox(target, 'slr-query')) ui.query = String(target.value);
+    else if (isBox(target, 'slr-filter')) {
+      ui.filter = String(target.value);
+      ui.limit = ROW_STEP;
+      changed();
+    }
     else if (isBox(target, 'slr-url')) ui.link = String(target.value);
     else if (isBox(target, 'slr-slider')) {
-      setText(target.parentNode.querySelector('.slr-vn'), String(target.value));
+      target.nextSibling.textContent = String(target.value);
 
       if (!volumeTimer) volumeTimer = setTimeout(function () { volumeTimer = 0; sendVolume(target); }, VOLUME_MS);
     }
@@ -604,7 +695,7 @@
 
   // A text box took or gave up the keyboard. The plugin turns on the keyboard and the input method for it.
   function onFocus(e, isIn) {
-    if (isBox(e.target, 'slr-query') || isBox(e.target, 'slr-url')) typing(isIn);
+    if (isBox(e.target, 'slr-query') || isBox(e.target, 'slr-filter') || isBox(e.target, 'slr-url')) typing(isIn);
   }
 
   function typing(isOn) {
@@ -618,57 +709,65 @@
     return !!(node && node.classList && node.classList.contains(name));
   }
 
-  // The game's record player screen styles (MusicPanel.html): its colours and the playing marks the rows borrow.
+  // The record player screen in the shared look: the game's record list first, then the Radio tab.
   var PAGE_CSS = [
-    '.panel.slr-panel{width:520px}',
-    '.panel.slr-panel.slr-on{height:76vh}',
+    '.slr-wrap>.close-x{top:12px;right:12px;width:32px;height:32px;border-radius:8px;color:#a9a196;font-size:16px}',
+    '.slr-wrap>.close-x:hover{background:#40372d;color:#ff6b57}',
+    '.panel.slr-panel{width:860px;height:78vh;max-height:none;background:#17130f;border:1px solid #ffffff1c;border-radius:14px;-webkit-mask-image:none;mask-image:none}',
+    '.slr-panel>.head{display:flex;flex-direction:column;justify-content:center;flex:none;height:56px;padding:0 380px 0 16px;border-bottom:1px solid #ffffff1c;background:#211b16}',
+    '.slr-panel>.head .title{color:#f4efe6;font-size:17px;font-weight:700;line-height:1.2;letter-spacing:0}',
+    '.slr-panel>.head .sub{margin-top:2px;color:#a9a196;font-size:12px;line-height:1.3;letter-spacing:0}',
+    '.slr-panel>.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px;padding:12px}',
+    '.slr-panel>.list::-webkit-scrollbar{width:6px}.slr-panel>.list::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}',
+    '.slr-panel>.list .row{gap:10px;min-height:44px;padding:6px 10px;border:2px solid transparent;border-radius:8px;background:#211b16;opacity:1;transform:none;animation:none;transition:none}',
+    '.slr-panel>.list .row:hover{background:#352d25}',
+    '.slr-panel>.list .row.is-playing{border-color:#ffc933;background:#2c251e}',
+    '.slr-panel>.list .no{width:24px;color:#a9a196;font-family:inherit}',
+    '.slr-panel>.list .name{color:#f4efe6;font-size:13px}',
+    '.slr-panel>.list .row.is-playing .name{color:#ffc933;text-shadow:none}',
+    '.slr-panel>.list .playing-tag{color:#ffc933;font-weight:700;letter-spacing:0}',
+    '.slr-panel>.list .bars{display:none}',
     '.slr-panel.slr-on>.list,.slr-panel.slr-on>.empty{display:none}',
-    '.slr-switch{padding:12px 34px 0;flex-shrink:0}',
-    '.slr-modes{display:flex;gap:6px}',
-    '.slr-mode{flex:1;font:inherit;font-size:13px;padding:7px 0;border-radius:8px;cursor:pointer;color:var(--text-dim);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);letter-spacing:1px}',
-    '.slr-mode:hover{color:var(--text-main);border-color:rgba(232,180,97,.35)}',
-    '.slr-mode.on{color:var(--accent);border-color:rgba(232,180,97,.55);background:rgba(232,180,97,.1)}',
-    '.slr-here{display:none;margin-top:10px;font-size:12px;color:var(--accent)}.slr-here.on{display:block}',
-    '.slr-view{display:none;flex:1;min-height:0;flex-direction:column;gap:8px;padding:12px 26px 30px}',
+    '.slr-switch{flex:none}',
+    '.slr-modes{position:absolute;right:56px;top:10px;overflow:hidden;border-radius:8px}',
+    '.slr-mode{min-width:120px}',
+    '.slr-here{display:none;padding:10px 14px 0;color:#ffc933}.slr-here.on{display:block}',
+    '.slr-view{display:none;flex:1;min-height:0;flex-direction:column;gap:10px;padding:12px 6px 12px 14px}',
     '.slr-on>.slr-view{display:flex}',
-    '.slr-now{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);flex-shrink:0}',
-    '.slr-now.on{border-color:rgba(232,180,97,.28);background:rgba(232,180,97,.07)}',
+    '.slr-now{display:flex;align-items:center;flex:none;gap:12px;margin-right:8px;padding:10px 12px;border:2px solid transparent;border-radius:10px;background:#211b16}',
+    '.slr-now.on{border-color:#ffc933;background:#2c251e}',
+    '.slr-plate{width:64px;height:64px}.slr-plate img{left:6px;top:6px;width:52px;height:52px}',
+    '.slr-now:not(.on) .slr-plate img{opacity:.5}',
     '.slr-np{flex:1;min-width:0}',
-    '.slr-nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-dim)}',
-    '.slr-now.on .slr-nm{color:var(--accent)}',
-    '.slr-line{font-size:11.5px;color:var(--text-dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.slr-line.good{color:#9fc88a}.slr-line.wait{color:#d9c27a}.slr-line.bad{color:#e08a8a;white-space:normal}',
-    '.slr-btn{font:inherit;font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--text-main);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap;flex-shrink:0}',
-    '.slr-btn:hover{border-color:rgba(232,180,97,.5);color:var(--accent)}',
-    '.slr-btn.go{color:#2a1c08;background:var(--accent);border-color:var(--accent);font-weight:600}',
-    '.slr-btn.go:hover{color:#2a1c08;filter:brightness(1.08)}',
-    '.slr-vol{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-dim);flex-shrink:0;padding:0 2px}',
-    '.slr-slider{flex:1;accent-color:var(--accent);cursor:pointer}',
-    '.slr-vn{width:30px;text-align:right;font-family:Consolas,monospace}',
-    '.slr-tabs{display:flex;flex-wrap:wrap;gap:5px;flex-shrink:0}',
-    '.slr-tab{font:inherit;font-size:12px;padding:4px 11px;border-radius:12px;cursor:pointer;color:var(--text-dim);background:transparent;border:1px solid rgba(255,255,255,.12);white-space:nowrap}',
-    '.slr-tab:hover{color:var(--text-main)}',
-    '.slr-tab.on{color:var(--accent);border-color:rgba(232,180,97,.55);background:rgba(232,180,97,.1)}',
-    '.slr-bar{display:none;gap:6px;align-items:center;flex-shrink:0}.slr-bar.on{display:flex}',
-    '.slr-input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:var(--text-main);outline:none}',
-    '.slr-input:focus{border-color:rgba(232,180,97,.55)}',
-    '.slr-note{font-size:12px;color:var(--text-dim);line-height:1.5;flex-shrink:0;word-break:break-word}',
-    '.slr-note:empty{display:none}',
-    '.slr-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding-right:4px}',
-    '.slr-list::-webkit-scrollbar{width:4px}.slr-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:2px}',
-    '.slr-row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent;flex-shrink:0}',
-    '.slr-row:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.09)}',
-    '.slr-row.is-playing{background:rgba(232,180,97,.09);border-color:rgba(232,180,97,.28)}',
-    '.slr-row .no{width:auto;min-width:24px}',
-    '.slr-rn{flex:1;min-width:0;display:flex;flex-direction:column}',
-    '.slr-rn b{font-weight:normal;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.slr-row.is-playing .slr-rn b{color:var(--accent)}',
-    '.slr-rn i{font-style:normal;font-size:11px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}',
-    '.slr-star{flex-shrink:0;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:rgba(255,255,255,.28);padding:0}',
-    '.slr-star svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}',
-    '.slr-star:hover,.slr-star.on{color:var(--accent)}.slr-star.on svg{fill:currentColor}',
-    '.slr-more{height:1px;flex-shrink:0}',
-    '.slr-link{display:flex;gap:6px;align-items:center;flex-shrink:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}'
+    '.slr-nm{overflow:hidden;color:#a9a196;font-size:16px;font-weight:700;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}',
+    '.slr-now.on .slr-nm{color:#f4efe6}',
+    '.slr-line{margin-top:2px;color:#d9cfc0;font-size:12px}',
+    '.slr-line.good{color:#74d162}.slr-line.wait{color:#ffb02e}.slr-line.bad{color:#ff8a78}',
+    '.slr-ctl{display:flex;flex-direction:column;flex:none;gap:10px;width:290px}',
+    '.slr-btns{display:flex;align-items:center;justify-content:flex-end;gap:6px}',
+    '.slr-vol{display:flex;align-items:center;gap:8px;color:#a9a196;font-size:12px}',
+    '.slr-slider{flex:1;min-width:0;height:16px;accent-color:#ffc933;cursor:pointer}',
+    '.slr-vn{width:26px;color:#f4efe6;text-align:right}',
+    '.slr-tabs b:empty{display:none}',
+    '.slr-bar{display:flex;align-items:center;gap:6px;padding-right:8px}',
+    '.slr-tools{display:flex;align-items:center;gap:6px}.slr-tools .slr-bar{margin-left:auto}',
+    '.slr-box{flex:1;margin-right:0}.slr-filterbox{max-width:420px}',
+    '.slr-box svg{width:18px;height:18px;flex:none;fill:none;stroke:#a9a196;stroke-width:2;stroke-linecap:round}',
+    '.slr-find,.slr-link{flex:none}.slr-view .slr-go{height:32px;padding:0 16px}',
+    '.slr-note{flex:none;margin-right:8px;color:#a9a196;font-size:12px;overflow-wrap:anywhere}',
+    '.slr-note.big{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-size:13px;line-height:1.5;text-align:center}',
+    '.slr-list{display:grid;scrollbar-gutter:stable;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:6px}',
+    '.slr-list .ex-more{grid-column:1/-1}',
+    '.slr-row{height:48px;border:2px solid transparent;background:#211b16;contain:content}',
+    '.slr-row.is-playing{border-color:#ffc933;background:#2c251e}',
+    '.slr-row.is-playing .slr-rn{color:#ffc933}',
+    '.slr-no{flex:none;min-width:22px;color:#a9a196}',
+    '.slr-tag{flex:none;color:#ffc933;font-size:12px;font-weight:700}.slr-tag:empty{display:none}',
+    '.slr-star{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:#a9a196;cursor:pointer}',
+    '.slr-star svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7}',
+    '.slr-star:hover{background:#40372d;color:#ffc933}.slr-star.on{color:#ffc933}.slr-star.on svg{fill:currentColor}',
+    '.slr-link{display:flex;align-items:center;gap:6px;margin-right:8px;padding-top:10px;border-top:1px solid #ffffff1c}',
+    '.slr-link .ex-in{flex:1;height:32px}.slr-link .ex-btn{height:32px}'
   ].join('\n');
 
   // Runs once the Toolkit's page API is there: at once when its script ran first, else when it runs. The plugin sends

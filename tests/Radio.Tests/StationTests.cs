@@ -53,7 +53,7 @@ public class StationTests
     [Fact]
     public void TheLineUnderTheNameShowsWhatIsKnown()
     {
-        Assert.Equal(new[] { "Germany", "MP3", "128 kbps" }, new Station("a", "A", "http://x", "Germany", "MP3", 128).Details());
+        Assert.Equal(new[] { "MP3", "128 kbps", "Germany" }, new Station("a", "A", "http://x", "Germany", "MP3", 128).Details());
         Assert.Equal(new[] { "China" }, new Station("a", "A", "http://x", "China", "UNKNOWN", 0).Details());
         Assert.Empty(new Station("a", "A", "http://x", "", "", 0).Details());
     }
@@ -586,7 +586,7 @@ public class RadioViewTests
 
         Assert.Equal("a", row.GetProperty("id").GetString());
         Assert.Equal("Jazz </script>", row.GetProperty("name").GetString());
-        Assert.Equal(new[] { "Germany", "MP3", "128 kbps" }, row.GetProperty("meta").EnumerateArray().Select(part => part.GetString()).ToArray());
+        Assert.Equal(new[] { "MP3", "128 kbps", "Germany" }, row.GetProperty("meta").EnumerateArray().Select(part => part.GetString()).ToArray());
     }
 
     [Fact]

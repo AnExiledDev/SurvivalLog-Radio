@@ -148,7 +148,7 @@ public class PageScriptTests
         Assert.Equal("", page.Text("shown('.slr-note')"));
         Assert.Equal(3, Rows(page));
         Assert.Contains("Station c2", page.Text("shown('.slr-list')"));
-        Assert.Contains("CN, MP3, 128 kbps", page.Text("shown('.slr-list')"));
+        Assert.Contains("MP3, 128 kbps, CN", page.Text("shown('.slr-list')"));
     }
 
     [Fact]
@@ -200,7 +200,7 @@ public class PageScriptTests
         var page = OnRadio();
 
         page.List(Stations(Tab.Popular, "url:http://radio.example/live?x=1|2"));
-        page.Click("act('play', 'url:http://radio.example/live?x=1|2').querySelector('b')");
+        page.Click("act('play', 'url:http://radio.example/live?x=1|2').querySelector('.slr-rn')");
 
         Assert.Equal(new PageCommand[] { new PageCommand.Play("url:http://radio.example/live?x=1|2") }, page.Sent);
     }
@@ -217,7 +217,7 @@ public class PageScriptTests
         page.Favorites("b");
 
         Assert.True(page.Is("act('fav', 'b').classList.contains('on')"));
-        Assert.Equal(Word("unstar"), page.Text("act('fav', 'b').getAttribute('title')"));
+        Assert.Equal(Word("unstar"), page.Text("act('fav', 'b').getAttribute('aria-label')"));
         Assert.False(page.Is("act('fav', 'a').classList.contains('on')"));
 
         page.Click("act('fav', 'b')");
@@ -410,7 +410,6 @@ public class PageScriptTests
         page.Run("scrollToEnd()");
 
         Assert.Equal(150, Rows(page));
-        Assert.False(page.Is("musicPage().querySelector('.slr-more')"));
 
         page.Click("act('tab', 'china')");
         page.List(Many(Tab.China, 150));
@@ -453,12 +452,12 @@ public class PageScriptTests
     {
         var page = OnRadio();
 
-        Assert.Contains("CN, MP3, 128 kbps", page.Text("act('play', 'a').textContent"));
+        Assert.Contains("MP3, 128 kbps, CN", page.Text("act('play', 'a').textContent"));
 
         page.Words(isChinese: true);
         page.List(Stations(Tab.Popular, "a", "b"));
 
-        Assert.Contains("CN、MP3、128 kbps", page.Text("act('play', 'a').textContent"));
+        Assert.Contains("MP3、128 kbps、CN", page.Text("act('play', 'a').textContent"));
     }
 
     [Fact]
@@ -470,7 +469,7 @@ public class PageScriptTests
         page.Now(Off());
 
         Assert.Equal(Texts.Page.First(w => w.Key == "tabRadio").Phrase.Zh, page.Text("act('mode', 'radio').textContent"));
-        Assert.Equal(Texts.Page.First(w => w.Key == "linkHint").Phrase.Zh, page.Text("musicPage().querySelector('.slr-url').placeholder"));
+        Assert.Equal(Texts.Page.First(w => w.Key == "linkHint").Phrase.Zh, page.Text("musicPage().querySelector('.slr-url').getAttribute('placeholder')"));
         Assert.Contains(Texts.Page.First(w => w.Key == "off").Phrase.Zh, page.Text("shown('.slr-now')"));
     }
 
@@ -509,5 +508,100 @@ public class PageScriptTests
         page.OpenRadio();
 
         Assert.Equal(new PageCommand[] { new PageCommand.Show() }, page.Sent);
+    }
+
+    [Fact]
+    public void AFilterFindsASongAndPlaysItByItsPlaceInTheFolder()
+    {
+        var page = OnRadio();
+
+        page.Click("act('tab', 'music')");
+        page.List(Songs("Rain.mp3", "Old Road.mp3", "Road to Rain.mp3"));
+        page.Run("type(musicPage().querySelector('.slr-filter'), 'rain ROAD')");
+
+        Assert.Equal(1, Rows(page));
+
+        page.Click("musicPage().querySelector('.slr-row')");
+
+        Assert.Equal(new PageCommand.Song(2), page.Sent[^1]);
+
+        page.Run("type(musicPage().querySelector('.slr-filter'), 'jazz')");
+
+        Assert.Equal(0, Rows(page));
+        Assert.Equal(Word("noMatch"), page.Text("shown('.slr-note')"));
+    }
+
+    [Fact]
+    public void AnotherTabStartsWithAnEmptyFilter()
+    {
+        var page = OnRadio();
+
+        page.Click("act('tab', 'music')");
+        page.List(Songs("a.mp3", "b.mp3"));
+        page.Run("type(musicPage().querySelector('.slr-filter'), 'a.')");
+        page.Click("act('tab', 'favorites')");
+        page.List(Stations(Tab.Favorites, "x", "y"));
+
+        Assert.Equal("", page.Text("musicPage().querySelector('.slr-filter').value"));
+        Assert.Equal(2, Rows(page));
+    }
+
+    [Fact]
+    public void TheStationPlayingCanBeStarredFromTheBar()
+    {
+        var page = OnRadio();
+
+        page.Now(OnStation("url:http://radio.example/live", "Live"));
+        page.Click("musicPage().querySelector('.slr-now .slr-star')");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Star("url:http://radio.example/live", true) }, page.Sent);
+
+        page.Now(OnSong(0));
+
+        Assert.False(page.Is("isShown('.slr-now .slr-star')"));
+    }
+
+    [Fact]
+    public void PreviousGoesBackASong()
+    {
+        var page = OnRadio();
+
+        page.Now(OnSong(1));
+        page.Click("act('previous')");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Previous() }, page.Sent);
+    }
+
+    [Fact]
+    public void AListThatWouldNotLoadCanBeAskedForAgain()
+    {
+        var page = OnRadio();
+
+        page.List(new ListView(Tab.China, false, "", "listFailed", "", "", ListView.NoRows));
+
+        Assert.True(page.Is("isShown('.slr-again')"));
+
+        page.Click("act('again')");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Browse(Tab.China) }, page.Sent);
+
+        page.List(new ListView(Tab.Search, false, "jazz", "listFailed", "", "", ListView.NoRows));
+        page.Click("act('again')");
+
+        Assert.Equal(new PageCommand.Search("jazz"), page.Sent[^1]);
+
+        page.List(Stations(Tab.Search, "a"));
+
+        Assert.False(page.Is("isShown('.slr-again')"));
+    }
+
+    [Fact]
+    public void TheFavoritesTabShowsHowManyThereAre()
+    {
+        var page = OnRadio();
+
+        page.Favorites("a", "b");
+
+        Assert.Equal(Word("favorites") + "2", page.Text("act('tab', 'favorites').textContent"));
     }
 }

@@ -255,6 +255,26 @@
       "zh": "、",
       "text": ", "
     },
+    "Radio.Texts.Page.songHint": {
+      "en": "Song name",
+      "zh": "歌曲名称",
+      "text": "Название песни"
+    },
+    "Radio.Texts.Page.noMatch": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "text": "Ничего не найдено."
+    },
+    "Radio.Texts.Page.tryAgain": {
+      "en": "Try again",
+      "zh": "重试",
+      "text": "Повторить"
+    },
+    "Radio.Texts.Page.previous": {
+      "en": "Previous",
+      "zh": "上一首",
+      "text": "Предыдущая"
+    },
     "Radio.Texts.PageCounts.retrying.One": {
       "en": "Lost the signal. Trying again in {0} second.",
       "zh": "信号中断，{0} 秒后重试。",

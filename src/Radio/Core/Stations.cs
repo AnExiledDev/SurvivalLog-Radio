@@ -42,16 +42,16 @@ public sealed class Station
 
     public static Station FromLink(Uri link) => new(LinkPrefix + link.AbsoluteUri, link.Host, link.AbsoluteUri, "", "", 0);
 
-    /// <summary>What goes in the small line under the name: country, format and quality, whichever are known. The page joins them.</summary>
+    /// <summary>What goes in the small line under the name: format, quality and country, whichever are known. The page joins them. The country is last because some are long.</summary>
     public IReadOnlyList<string> Details()
     {
         var parts = new List<string>(3);
 
-        if (Country.Length > 0) parts.Add(Country);
-
         if (Codec.Length > 0 && Codec != "UNKNOWN") parts.Add(Codec);
 
         if (Bitrate > 0) parts.Add(Bitrate.ToString(CultureInfo.InvariantCulture) + " kbps");
+
+        if (Country.Length > 0) parts.Add(Country);
 
         return parts;
     }

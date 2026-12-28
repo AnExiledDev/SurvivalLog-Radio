@@ -8,10 +8,10 @@ Open a record player the way you normally do. The music screen now has two tabs 
 
 - **Thousands of stations**: the station lists come from [Radio Browser](https://www.radio-browser.info), a free list of about 50,000 internet radio stations kept by its listeners. The Popular list has the stations people play most, the China list has stations in China, and the Chinese list has stations in Mandarin and Cantonese from anywhere.
 - **Search**: type a station name and press Search to look for it on Radio Browser.
-- **Favorites**: press the star next to a station to keep it on the Favorites tab. Favorites are kept in a file of their own, so every save shares them.
+- **Favorites**: press the star next to a station to keep it on the Favorites tab. The star beside what's playing works for a pasted link too. A box above the list finds a favorite as you type. Favorites are kept in a file of their own, so every save shares them.
 - **Paste a link**: paste a stream link into the Stream link box and press Play. It plays direct stream links and .pls, .m3u and .m3u8 playlists, including the HLS streams many Chinese stations use, and links to song files.
-- **My music**: plays the songs in a folder on your PC, subfolders included. By default that is `BepInEx\Radio Music`, made the first time you open the My music tab. Click a song to play it. The songs after it play in order and go round to the first one at the end. The Next button skips to the next song. It plays MP3, M4A, AAC, WMA, WAV and FLAC files, and the sound of MP4 videos.
-- **Now playing**: the bar at the bottom shows what plays, the song title when the station sends one, and a volume slider for the radio alone. The game's music volume turns it down on top of that.
+- **My music**: plays the songs in a folder on your PC, subfolders included. By default that is `BepInEx\Radio Music`, made the first time you open the My music tab. Click a song to play it. The songs after it play in order and go round to the first one at the end. Next and Previous go to the song after or before. A box above the list finds a song as you type. It plays MP3, M4A, AAC, WMA, WAV and FLAC files, and the sound of MP4 videos.
+- **Now playing**: the top of the Radio tab shows what plays, the song title when the station sends one, and a volume slider for the radio alone. The game's music volume turns it down on top of that.
 - **Plays instead of the game's music**: while the radio plays, the game's music stays off. When you stop it, the game's music comes back.
 - **Like a record**: the radio plays on the record player you picked it on, and that record player is switched on and uses power the way it does for a record. If the power goes out, the radio stops. Playing a record stops the radio, and so does stopping the record player.
 - **Morale**: a song from your music folder gives morale when it plays to the end, the same as a record. A station never ends, so it gives that morale after you listen for a while. You set how long with `StreamMoraleMinutes`, 3 minutes by default. The game gives music morale only once a day, and the radio counts toward that same once a day.
@@ -20,9 +20,9 @@ Open a record player the way you normally do. The music screen now has two tabs 
 - **Lost signal**: if a station drops, the radio tries again by itself and says so on the status line. A station on a slow connection that keeps running out waits a little longer each time, so it stops less often.
 - **UI size**: Exiled's Toolkit's UI size setting draws the Radio tab bigger or smaller. Radio also has its own `UiScale` setting under Interface. At 0, the default, it follows the Toolkit's.
 
-There are no keys. The new buttons are the Records and Radio tabs, the list tabs, Search, the star on each station, Paste, Play, Stop, Next, the volume slider, and Open folder and Scan again on the My music tab.
+There are no keys. The new buttons are the Records and Radio tabs, the list tabs, Search, the star on each station and beside what's playing, Paste, Play, Stop, Previous, Next, the volume slider, and Open folder and Scan again on the My music tab. If a station list won't load, a Try again button shows.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
 
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
@@ -31,7 +31,7 @@ Radio does not edit game files and puts nothing in your save. You can remove it 
 - The station lists, search and Radio Browser stations need an internet connection that can reach radio-browser.info. If it can't be reached, the lists stay empty, but pasted links and the My music tab still work.
 - Some stations are far away or slow to reach. From China, many stations outside China may be slow or not play, and some Chinese stations may be slow from other countries. Try another station, or one closer to you.
 - Stations that send Ogg or Opus are left off the lists, because most Windows PCs can't play them. A pasted Ogg or Opus link is still tried, and plays if Windows on your PC can play that format. Stations that send AC-3 can't be played.
-- Some stations send no song titles. Then the bar shows the station's name only.
+- Some stations send no song titles. Then only the station's name shows.
 - Some stations play silence or send a web page instead of sound. The status line says when a link isn't a radio stream.
 - After a load, the radio only comes back on if that record player is in the save and the base has power. A record player you built after the last save isn't in it.
 - The radio uses the decoders that come with Windows. On an N edition of Windows, install Microsoft's Media Feature Pack first.
@@ -39,10 +39,10 @@ Radio does not edit game files and puts nothing in your save. You can remove it 
 
 ## Requirements
 
-- Survival Log 1.2.24806. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.25264. It is built for this version, so a game update can break it until the mod is updated.
 - Windows 10 or 11.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.51.0 or newer. Radio does not load without it. It adds the Radio tab to the music screen, shows its messages, and applies settings changed on the Mod Manager's Mods screen without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
 ## Install
@@ -68,7 +68,7 @@ See [CONFIG.md](CONFIG.md) for every setting.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.1.5 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
+Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.2.0 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
 
 When a station stops for good, the log has a line with its name, `stopped:` and the reason. `Couldn't load the station list` means Radio Browser couldn't be reached. `The radio can't play into the game's music` means the sound couldn't be set up, and the radio stays off.
 
@@ -90,7 +90,7 @@ This is a BepInEx 6 IL2CPP plugin. It compiles against BepInEx, the game's IL2CP
 dotnet build src/Radio -c Release -p:GameDir="C:\path\to\Survival Log" -p:ToolkitDll="C:\path\to\ExiledToolkit.dll"
 ```
 
-`GameDir` is the game folder and `ToolkitDll` is a built `ExiledToolkit.dll` (0.19.0 or newer). The defaults in the project file are local paths you will almost certainly need to override. The output DLL is at `src\Radio\bin\Release\Radio.dll`.
+`GameDir` is the game folder and `ToolkitDll` is a built `ExiledToolkit.dll` (0.51.0 or newer). The defaults in the project file are local paths you will almost certainly need to override. The output DLL is at `src\Radio\bin\Release\Radio.dll`.
 
 The unit tests cover the parts that need nothing from the game: reading stream links, playlists, HLS, MPEG transport streams, ICY song titles and audio frames, the station lists, the music folder, the sound buffer, the radio's rules for power, records, trips and morale, and the page script that draws the Radio tab:
 

@@ -541,6 +541,22 @@ public sealed class RadioSessionTests
     }
 
     [Fact]
+    public void PreviousGoesBackASongAndRoundToTheEnd()
+    {
+        PlayFolder(song: 1);
+
+        Session.Handle(new PageCommand.Previous());
+
+        Assert.Equal(0, _maker.Last.First);
+        Assert.Equal("a", _page.NowBar.Text("name"));
+
+        Session.Handle(new PageCommand.Previous());
+
+        Assert.Equal(1, _maker.Last.First);
+        Assert.Equal("b", _page.NowBar.Text("name"));
+    }
+
+    [Fact]
     public void AFolderWithOneSongHasNoNext()
     {
         _files.Folders["/music"] = new() { "/music/only.mp3" };

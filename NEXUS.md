@@ -10,7 +10,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [list]
 [*][b]Thousands of stations[/b]: the lists come from Radio Browser, a free list of about 50,000 internet radio stations. [b]Popular[/b] has the stations people play most, [b]China[/b] has stations in China, and [b]Chinese[/b] has stations in Mandarin and Cantonese from anywhere.[/*]
 [*][b]Search[/b]: type a station name and press Search to look for it on Radio Browser.[/*]
-[*][b]Favorites[/b]: press the star next to a station to keep it on the Favorites tab. Every save shares your favorites.[/*]
+[*][b]Favorites[/b]: press the star next to a station to keep it on the Favorites tab. The star beside what's playing works for a pasted link too. Every save shares your favorites.[/*]
 [*][b]Paste a link[/b]: paste a stream link and press Play. It plays direct stream links and .pls, .m3u and .m3u8 playlists, including the HLS streams many Chinese stations use, and links to song files.[/*]
 [*][b]My music[/b]: plays the MP3, M4A, AAC, WMA, WAV and FLAC files in a folder on your PC, subfolders included. Click a song and the ones after it play in order. Next skips a song.[/*]
 [*][b]Plays instead of the game's music[/b]: while the radio plays, the game's music stays off. Stop it and the game's music comes back.[/*]
@@ -23,7 +23,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [/list]
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. The tab, the buttons and the messages follow the game's language.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. The tab, the buttons and the messages follow the game's language.
 
 [size=5]Known issues[/size]
 [list]
@@ -40,10 +40,10 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*]Windows 10 or 11.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 or newer. Radio does not load without it. It also lets settings you change on the Mod Manager's Mods screen apply without a restart.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 or newer. Radio does not load without it. It also lets settings you change on the Mod Manager's Mods screen apply without a restart.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
 [/list]
 
@@ -79,7 +79,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [list]
 [*][b]成千上万个电台[/b]：电台列表来自 Radio Browser，一个收录了约 50,000 个网络电台的免费目录。「热门」是大家最常听的电台，「中国」是中国的电台，「中文」是世界各地的普通话和粤语电台。[/*]
 [*][b]搜索[/b]：输入电台名称，点击「搜索」，就能在 Radio Browser 上找。[/*]
-[*][b]收藏[/b]：点击电台旁的星标，它就会出现在「收藏」标签页。所有存档共用收藏。[/*]
+[*][b]收藏[/b]：点击电台旁的星标，它就会出现在「收藏」标签页。正在播放的内容旁也有星标，粘贴的链接也能收藏。所有存档共用收藏。[/*]
 [*][b]粘贴链接[/b]：粘贴电台链接后点击「播放」。支持直接的电台链接，.pls、.m3u 和 .m3u8 播放列表（包括很多中国电台用的 HLS 直播流），以及歌曲文件的链接。[/*]
 [*][b]我的音乐[/b]：播放电脑上某个文件夹里的 MP3、M4A、AAC、WMA、WAV 和 FLAC 文件，包括子文件夹。点一首歌，后面的歌会按顺序接着播放。「下一首」可以跳过当前这首。[/*]
 [*][b]代替游戏音乐[/b]：收音机播放时，游戏音乐不会响。停止收音机后，游戏音乐会回来。[/*]
@@ -92,7 +92,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [/list]
 Radio 不会修改游戏文件，也不会往存档里添加任何内容，随时可以移除。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。标签页、按钮和提示会跟随游戏语言。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。标签页、按钮和提示会跟随游戏语言。
 
 [size=5]已知问题[/size]
 [list]
@@ -108,10 +108,10 @@ Radio 不会修改游戏文件，也不会往存档里添加任何内容，随�
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*]Windows 10 或 11。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 或更新版本。没有它本模组不会加载。有了它，在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 或更新版本。没有它本模组不会加载。有了它，在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
 [/list]
 

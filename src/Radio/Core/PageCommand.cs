@@ -44,6 +44,8 @@ public abstract record PageCommand
 
     public sealed record Next : PageCommand;
 
+    public sealed record Previous : PageCommand;
+
     public sealed record Stop : PageCommand;
 
     public sealed record Volume(int Percent) : PageCommand;
@@ -81,6 +83,7 @@ public abstract record PageCommand
             ("fav", 3) when parts[1].Length > 0 && IsSwitch(parts[2]) => new Star(Decode(parts[1]), parts[2] == "1"),
             ("file", 2) when TryNumber(parts[1], out var index) => new Song(index),
             ("next", 1) => new Next(),
+            ("previous", 1) => new Previous(),
             ("stop", 1) => new Stop(),
             ("volume", 2) when TryNumber(parts[1], out var percent) && percent <= 100 => new Volume(percent),
             ("folder", 1) => new OpenFolder(),

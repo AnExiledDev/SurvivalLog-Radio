@@ -26,6 +26,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\src\Radio\page.js" LogicalName="Radio.page.js" Link="page.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\api.js" LogicalName="ExiledToolkit.api.js" Link="Toolkit\api.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\look.js" LogicalName="ExiledToolkit.look.js" Link="Toolkit\look.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\text.js" LogicalName="ExiledToolkit.text.js" Link="Toolkit\text.js" />
     <EmbeddedResource Include="FakePage.js" LogicalName="Radio.Tests.FakePage.js" />
   </ItemGroup>

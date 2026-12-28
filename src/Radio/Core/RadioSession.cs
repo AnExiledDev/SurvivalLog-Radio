@@ -200,7 +200,10 @@ public sealed class RadioSession
                 PlaySong(song.Index);
                 break;
             case PageCommand.Next:
-                PlayNextSong();
+                PlaySongBeside(1);
+                break;
+            case PageCommand.Previous:
+                PlaySongBeside(-1);
                 break;
             case PageCommand.Stop:
                 StopRadio(switchOff: true, restoreMusic: true);
@@ -515,11 +518,15 @@ public sealed class RadioSession
         Start(new Source.OfFolder(music, index), _screenPlayerId);
     }
 
-    private void PlayNextSong()
+    /// <summary>The song after or before the one playing, going round at either end.</summary>
+    /// <param name="step">1 or -1.</param>
+    private void PlaySongBeside(int step)
     {
         if (_source is not Source.OfFolder folder || _isSuspended) return;
 
-        Start(folder with { First = (Math.Max(_song, 0) + 1) % folder.Music.Paths.Count }, _playerId);
+        var count = folder.Music.Paths.Count;
+
+        Start(folder with { First = (Math.Max(_song, 0) + step + count) % count }, _playerId);
     }
 
     private void Start(Source source, long playerId)
