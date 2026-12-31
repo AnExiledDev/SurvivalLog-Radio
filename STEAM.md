@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/radio/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/radio/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français / Guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -28,7 +28,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [*][b]Works like a record:[/b] the record player uses power, and the radio stops when the power goes out. It gives the same morale as a record, once a day.[/*]
 [*][b]Picks up where you left off:[/b] load a save and the station or song you left playing comes back on.[/*]
 [*][b]Its own volume,[/b] and it tries again by itself when a station drops.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -67,7 +67,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [*][b]和唱片一样：[/b]唱片机会耗电，停电时收音机会停止。它和唱片一样提升心态，每天一次。[/*]
 [*][b]接着上次播放：[/b]载入存档后，上次正在播放的电台或歌曲会接着播放。[/*]
 [*][b]单独的音量，[/b]电台断线时还会自动重连。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

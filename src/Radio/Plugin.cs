@@ -17,7 +17,7 @@ namespace Radio;
 [BepInDependency(ToolkitGuid, ToolkitVersion)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string Version = "0.2.0";
+    internal const string Version = "0.2.1";
 
     private const string Guid = "com.dev.survivallog.radio";
 

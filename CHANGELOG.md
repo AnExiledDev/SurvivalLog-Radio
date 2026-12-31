@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.2.0
 
 - New look for the record player screen. It's wider, with records, stations and songs in two columns.

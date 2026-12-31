@@ -23,7 +23,7 @@ Radio adds a Radio tab to the record player's music screen. Pick from thousands 
 [/list]
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. The tab, the buttons and the messages follow the game's language.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. The tab, the buttons and the messages follow the game's language.
 
 [size=5]Known issues[/size]
 [list]
@@ -92,7 +92,7 @@ Radio 在唱片机的音乐界面加入「收音机」标签页。可以从全�
 [/list]
 Radio 不会修改游戏文件，也不会往存档里添加任何内容，随时可以移除。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。标签页、按钮和提示会跟随游戏语言。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。标签页、按钮和提示会跟随游戏语言。
 
 [size=5]已知问题[/size]
 [list]

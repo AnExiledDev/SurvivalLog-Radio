@@ -22,7 +22,7 @@ Open a record player the way you normally do. The music screen now has two tabs 
 
 There are no keys. The new buttons are the Records and Radio tabs, the list tabs, Search, the star on each station and beside what's playing, Paste, Play, Stop, Previous, Next, the volume slider, and Open folder and Scan again on the My music tab. If a station list won't load, a Try again button shows.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The tab, the buttons and the messages follow the game's language, and the settings file describes every setting in English and Simplified Chinese. Station names are shown the way the station wrote them. The log is in English.
 
 Radio does not edit game files and puts nothing in your save. You can remove it at any time.
 
@@ -68,7 +68,7 @@ See [CONFIG.md](CONFIG.md) for every setting.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.2.0 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
+Check `BepInEx\LogOutput.log` for a line starting `===== Radio 0.2.1 started`. If a game hook could not be set up, a line starting `could not hook` follows it, and the Mod Manager shows the mod red.
 
 When a station stops for good, the log has a line with its name, `stopped:` and the reason. `Couldn't load the station list` means Radio Browser couldn't be reached. `The radio can't play into the game's music` means the sound couldn't be set up, and the radio stays off.
 
